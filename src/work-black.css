@@ -1,0 +1,132 @@
+.work-page .work-gallery {
+  min-block-size: 100svh;
+}
+
+.work-page .work-gallery,
+.work-page .work-grid,
+.work-page .work-card-link {
+  scroll-margin-top: 0;
+}
+
+.work-card-portrait .work-card-image {
+  aspect-ratio: 4 / 5;
+}
+
+#project-sandowitch.work-card-portrait img {
+  object-position: 56% center;
+}
+
+.work-card-amp img {
+  transform: scale(1.055);
+}
+
+.work-card-link:hover .work-card-amp img {
+  transform: scale(1.08);
+}
+
+.work-filter-trigger {
+  position: fixed;
+  z-index: 20;
+  bottom: max(22px, env(safe-area-inset-bottom));
+  left: max(var(--work-gutter), env(safe-area-inset-left));
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  padding: 0;
+  border: 1px solid #080808;
+  border-radius: 50%;
+  background: #ff0004;
+  color: #080808;
+  box-shadow: 0 4px 18px #0004;
+  cursor: pointer;
+}
+
+.work-filter-dialog {
+  position: fixed;
+  inset: auto auto max(22px, env(safe-area-inset-bottom)) max(var(--work-gutter), env(safe-area-inset-left));
+  width: min(480px, calc(100% - 2 * var(--work-gutter)));
+  max-height: calc(100dvh - 44px);
+  margin: 0;
+  padding: 20px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #555;
+  border-radius: 16px;
+  background: #050505;
+  color: #fff;
+}
+
+.work-filter-dialog::backdrop {
+  background: #0006;
+}
+
+.work-filter-dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.work-filter-dialog-header h2 {
+  font: 600 22px/1.25 Geist, sans-serif;
+}
+
+.work-filter-close {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 25px !important;
+}
+
+.work-filter-dialog .work-filters {
+  margin-top: 8px;
+  padding: 12px 0;
+}
+
+.work-filter-dialog .work-filter-row {
+  display: block;
+}
+
+.work-filter-dialog .work-filter-label {
+  display: block;
+  width: auto;
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+
+.work-filter-dialog .work-filter-options {
+  flex-wrap: wrap;
+  overflow: visible;
+  margin: 0;
+  padding: 0;
+  gap: 6px 8px;
+}
+
+.work-filter-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #444;
+}
+
+.work-filter-dialog-actions .work-reset {
+  margin: 0 auto 0 0;
+  min-height: 44px;
+  color: #fff;
+}
+
+.work-filter-dialog-actions button[value="results"] {
+  min-height: 44px;
+  padding: 8px 19px;
+  border-radius: 999px;
+  background: #ff0004;
+  color: #080808;
+}
+
+html.work-filter-open {
+  overflow: hidden;
+}

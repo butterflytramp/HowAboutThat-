@@ -1,0 +1,221 @@
+/* Match the supplied artwork's framing at each viewport size. */
+.overprint-showcase .image-main.red-home-banner {
+  aspect-ratio: 2048 / 1365;
+}
+
+.overprint-showcase .brand-name.red-home-long-title {
+  font-size: clamp(36px, 9vw, 145px);
+  line-height: 1.16;
+}
+
+.overprint-showcase .case-end.red-home-case-end {
+  justify-content: flex-end;
+}
+
+@media (max-width: 650px) {
+  .overprint-showcase .brand-name.red-home-long-title {
+    font-size: 13vw;
+  }
+}
+
+/* Keep the FurrCrew wordmark on one line at every viewport width. */
+.overprint-showcase #brand-furrcrew {
+  white-space: nowrap;
+}
+
+@media (max-width: 650px) {
+  .overprint-showcase #brand-furrcrew {
+    font-size: 15vw;
+    letter-spacing: -0.1em;
+  }
+}
+
+/* Give every description the same space for its heading, copy and link. */
+.overprint-showcase .description-banner {
+  --description-title-size: 5.2vw;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows:
+    minmax(42px, auto)
+    minmax(calc(3.9 * var(--description-title-size) + 0.8vw + 1px), auto)
+    minmax(max(155px, 14vw), auto);
+}
+
+.overprint-showcase .description-banner .poster-statement {
+  font-size: var(--description-title-size);
+  margin: 0;
+}
+
+.overprint-showcase .description-banner .poster-intro p {
+  font-size: clamp(22px, 2.8vw, 48px);
+}
+
+.overprint-showcase .description-banner .poster-copy {
+  max-width: none;
+  margin: 0;
+}
+
+.overprint-showcase .description-banner .poster-foot {
+  margin: 0;
+  align-items: start;
+}
+
+@media (max-width: 950px) and (min-width: 651px) {
+  .overprint-showcase .description-banner {
+    --description-title-size: 5.4vw;
+  }
+}
+
+@media (min-width: 1900px) {
+  .overprint-showcase .description-banner {
+    --description-title-size: 5.5vw;
+  }
+}
+
+@media (max-width: 650px) {
+  .overprint-showcase .description-banner {
+    --description-title-size: 5.5vw;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows:
+      minmax(94px, auto)
+      minmax(calc(4.05 * var(--description-title-size) + 24px), auto)
+      minmax(96px, auto)
+      minmax(158px, auto)
+      minmax(174px, auto);
+  }
+
+  .overprint-showcase .description-banner .poster-intro p {
+    font-size: clamp(21px, 5.6vw, 28px);
+  }
+}
+
+@media (max-width: 360px) {
+  .overprint-showcase .description-banner {
+    grid-template-rows:
+      minmax(94px, auto)
+      minmax(calc(4.05 * var(--description-title-size) + 24px), auto)
+      minmax(96px, auto)
+      minmax(158px, auto)
+      minmax(200px, auto);
+  }
+}
+
+/* Place the case link to the right of the headline and stack it on phones. */
+.overprint-showcase .description-banner .poster-statement { grid-row: 2; }
+.overprint-showcase .description-banner .poster-intro { grid-column: 1; grid-row: 3; }
+.overprint-showcase .description-banner .poster-copy { grid-column: 2; grid-row: 3; }
+
+.overprint-showcase .poster-case-link {
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: end;
+  align-self: center;
+  margin-inline-end: 13%;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(8px, 1vw, 18px);
+  color: var(--poster-paper);
+  font: 600 clamp(11px, 1.45vw, 27px)/1.15 Geist, sans-serif;
+  text-align: center;
+  text-transform: uppercase;
+  text-decoration: none;
+  pointer-events: auto;
+  z-index: 1;
+}
+
+.overprint-showcase .poster-case-icon {
+  display: grid;
+  place-items: center;
+  inline-size: clamp(54px, 11vw, 218px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--poster-paper);
+  color: #050505;
+}
+
+.overprint-showcase .poster-case-icon svg {
+  inline-size: 44%;
+  block-size: auto;
+  display: block;
+}
+
+.overprint-showcase .poster-case-link:hover > span:last-child {
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+
+.overprint-showcase .poster-case-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 5px;
+}
+
+@media (max-width: 650px) {
+  .overprint-showcase .description-banner .poster-case-link {
+    grid-column: 1;
+    grid-row: 3;
+    justify-self: end;
+    margin-inline-end: 0;
+  }
+
+  .overprint-showcase .poster-case-icon {
+    inline-size: clamp(52px, 10vw, 64px);
+  }
+
+  .overprint-showcase .description-banner .poster-intro { grid-row: 4; }
+  .overprint-showcase .description-banner .poster-copy { grid-column: 1; grid-row: 5; }
+}
+
+/* Keep sample feedback visibly identified until real client quotes are supplied. */
+.overprint-showcase .description-banner .poster-testimonial {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(16px, 1.3vw, 26px);
+}
+
+.overprint-showcase .poster-testimonial blockquote {
+  margin: 0;
+}
+
+.overprint-showcase .poster-testimonial blockquote p {
+  margin: 0;
+  font: 400 clamp(16px, 1.4vw, 24px)/1.45 Geist, Arial, sans-serif;
+}
+
+.overprint-showcase .poster-testimonial figcaption {
+  font: 400 clamp(11px, .8vw, 14px)/1.5 Geist, Arial, sans-serif;
+}
+
+.overprint-showcase .poster-testimonial figcaption span {
+  display: block;
+}
+
+/* Project scope sits above the headline in each project's accent colour. */
+.overprint-showcase .description-banner .poster-services {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  align-items: center;
+  gap: 8px 10px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  color: var(--poster-paper);
+}
+
+.overprint-showcase .poster-services li {
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: .5em 1em;
+  max-inline-size: 100%;
+  font: 500 clamp(11px, .9vw, 16px)/1.2 Geist, Arial, sans-serif;
+  text-transform: uppercase;
+}
+
+/* End each sticky project title at the description's bottom edge. */
+.overprint-showcase .case-story {
+  position: relative;
+  display: flow-root;
+}

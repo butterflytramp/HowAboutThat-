@@ -1,0 +1,111 @@
+.open-studio {
+  container-type: inline-size;
+  background: #000;
+  color: #fff;
+  padding: clamp(28px, 5vw, 80px) clamp(18px, 4vw, 64px);
+  font-family: Geist, sans-serif;
+}
+
+.open-studio__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(24px, 3vw, 56px);
+  align-items: start;
+}
+
+.open-studio__label {
+  margin: 0 0 1rem;
+  font-size: clamp(.75rem, 1.05cqw, 1.1rem);
+  letter-spacing: .14em;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.open-studio__title {
+  display: grid;
+  justify-items: start;
+  gap: .045em;
+  margin: 0;
+  font: 400 clamp(2.6rem, 9cqw, 10rem)/1.14 Boldonse, sans-serif;
+  letter-spacing: -.065em;
+}
+
+.open-studio__title span {
+  display: block;
+  background: #ff2424;
+  color: #000;
+  padding-inline: .045em .11em;
+}
+
+.open-studio__invitation {
+  margin: 1rem 0 1.5rem;
+  max-inline-size: 24ch;
+  color: #ff2424;
+  font-size: clamp(1.25rem, 3cqw, 3rem);
+  font-weight: 600;
+  line-height: 1.12;
+}
+
+.open-studio__directions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  border: 2px solid currentColor;
+  border-radius: 100px;
+  padding: .5em 1em;
+  color: inherit;
+  font-size: clamp(1.1rem, 2.4cqw, 2.25rem);
+  text-decoration: none;
+}
+
+.open-studio__directions:hover,
+.open-studio__directions:focus-visible {
+  color: #000;
+  background: #fff;
+}
+
+.open-studio__directions:focus-visible {
+  outline: 2px solid #ff2424;
+  outline-offset: 4px;
+}
+
+.open-studio__photo { margin: 0; text-align: center; }
+.open-studio__photo img { display: block; width: 100%; height: auto; }
+@media (max-width: 720px) {
+  .open-studio__grid { grid-template-columns: minmax(0, 1fr); }
+  .open-studio__title { font-size: clamp(2.6rem, 17cqw, 7rem); }
+}
+
+.open-studio__photo { position: relative; }
+.open-studio__photo .open-studio__sticker {
+  position: absolute;
+  top: 6%;
+  right: 5%;
+  width: 34%;
+}
+
+.open-studio__visit {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.5rem, 2cqw, 1.5rem);
+  border-top: 1px solid currentColor;
+  padding-top: .9rem;
+  margin-bottom: 1.5rem;
+}
+
+.open-studio__visit p {
+  margin: 0;
+  font-size: clamp(.875rem, 1.55cqw, 1.5rem);
+  line-height: 1.25;
+}
+
+.open-studio__visit strong,
+.open-studio__visit span {
+  display: block;
+}
+
+.open-studio__visit strong {
+  font-size: clamp(1.05rem, 2cqw, 2rem);
+  font-weight: 600;
+}

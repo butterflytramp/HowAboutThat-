@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Start your brief | How About That!</title>
+  <meta name="description" content="Tell Studio How About That! what’s on your mind.">
+  <link rel="icon" href="assets/logo.svg">
+  <link rel="stylesheet" href="assets/option10/fonts.css">
+  <link rel="stylesheet" href="option10.css">
+  <link rel="stylesheet" href="studio-work.css">
+  <link rel="stylesheet" href="page-update.css">
+  <link rel="stylesheet" href="menu-panel.css">
+  <link rel="stylesheet" href="sticky-header.css">
+  <link rel="stylesheet" href="brief-form.css">
+  <script src="site-menu.js" defer></script>
+  <script src="brief-form.js" defer></script>
+<link rel="stylesheet" href="red-header-capsule.css">
+<script type="module">
+  import { enableHeaderCapsule } from './header-capsule.js';
+  enableHeaderCapsule(document.querySelector('.site-header'));
+</script>
+</head>
+<body class="brief-page">
+<header class="site-header"><a class="brand" href="RedHeroFold.html" aria-label="How About That! home">HAT!</a><div class="header-right"><a class="header-brief" href="share-a-brief.html" aria-current="page"><span>Start your brief</span><span class="brief-arrow" aria-hidden="true">↗</span></a><button class="menu-toggle" aria-label="Open menu" aria-controls="site-menu" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 40 40" width="40" height="40" fill="currentColor" aria-hidden="true"><circle cx="8" cy="8" r="8"/><circle cx="32" cy="8" r="8"/><circle cx="8" cy="32" r="8"/><circle cx="32" cy="32" r="8"/></svg></button></div><dialog id="site-menu" aria-label="Site menu">
+  <div class="menu-topbar"><button class="menu-close" type="button" aria-label="Close menu"><span>Close</span><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M7 7L25 25M25 7L7 25" stroke="currentColor" stroke-width="2.5"/></svg></button></div>
+  <nav class="menu-links" aria-label="Main navigation">
+    <a href="RedHeroFold.html#studio"><span class="menu-label">Studio</span></a>
+    <a href="RedWork.html"><span class="menu-label">Work</span></a>
+    <a href="RedHeroFold.html#services"><span class="menu-label">Services</span></a>
+    
+    <a href="share-a-brief.html" aria-current="page"><span class="menu-label">Start your brief</span></a>
+  </nav>
+  <div class="menu-footer">
+    <a href="https://www.instagram.com/studiohowaboutthat/" target="_blank" rel="noopener noreferrer">Instagram</a>
+    <span class="menu-footer-label">YouTube</span>
+    <a class="menu-email" href="mailto:hello@howaboutthat.in">hello@howaboutthat.in</a>
+  </div>
+</dialog></header>
+<div id="hatscreenprint">
+  <div class="hat-frame">
+    
+    <div class="hat-site">
+      <div class="hat-site-copy"><div class="hat-art" aria-hidden="true">
+<img class="hat-screenprint" data-print="0" alt="" src="assets/brief-prints.jpg">
+</div></div>
+      <main class="hat-main" aria-label="Start your brief">
+      <div class="hat-drawer-header"><span>YOUR BRIEF</span><a class="hat-drawer-close" href="RedHeroFold.html" aria-label="Return home">×</a></div>
+      <div class="hat-deck"><div class="hat-stack-back" aria-hidden="true"></div><div class="hat-stack-mid" aria-hidden="true"></div><div class="hat-front">
+      <div class="hat-progress" hidden><span class="hat-count"></span><div class="hat-track"><div></div></div></div>
+      <form class="hat-form" novalidate>
+        <section class="hat-step" data-step="0">
+          
+          <h2>What’s on<br>your mind<span class="hat-red">?</span></h2>
+          <div class="hat-start-row"><button class="hat-primary" type="button" data-next>Start your brief <span>↗</span></button><span class="hat-time">About 1 minute.</span></div>
+        </section>
+        <section class="hat-step" data-step="1" hidden>
+          <h2>First, what's<br>your name<span class="hat-red">?</span></h2>
+          <label class="hat-sr" for="hat-name">Your name</label><input id="hat-name" name="name" maxlength="120" autocomplete="name" placeholder="I'm…" required>
+        </section>
+        <section class="hat-step" data-step="2" hidden>
+          <h2>And your<br>brand<span class="hat-red">?</span></h2>
+          <label class="hat-sr" for="hat-company">Brand or company</label><input id="hat-company" name="company" maxlength="180" autocomplete="organization" placeholder="Brand / company (optional)">
+        </section>
+        <section class="hat-step" data-step="3" hidden>
+          <h2>What can we<br>help with<span class="hat-red">?</span></h2>
+          <p>Pick any that apply, or skip ahead.</p><div class="hat-options" aria-label="Services">
+            <button type="button" aria-pressed="false">Strategy</button><button type="button" aria-pressed="false">Branding</button><button type="button" aria-pressed="false">UX/UI</button><button type="button" aria-pressed="false">Technology</button><button type="button" aria-pressed="false">Packaging</button><button type="button" aria-pressed="false">Content &amp; Motion</button><button type="button" aria-pressed="false">Environment Design</button><button type="button" aria-pressed="false">Murals</button><button type="button" aria-pressed="false">Help me figure it out</button>
+          </div>
+        </section>
+        <section class="hat-step" data-step="4" hidden>
+          <h2>Tell us a little<br>more<span class="hat-red">.</span></h2>
+          <label class="hat-sr" for="hat-story">Project backstory</label><textarea id="hat-story" name="message" maxlength="5000" rows="2" placeholder="The big idea, the challenge, the wild dream…" required></textarea>
+        </section>
+        <section class="hat-step" data-step="5" hidden>
+          <h2>Where can<br>we reach you<span class="hat-red">?</span></h2>
+          <label class="hat-sr" for="hat-email">Email address</label><input type="email" id="hat-email" name="email" maxlength="254" autocomplete="email" placeholder="you@example.com" required>
+        </section>
+        <section class="hat-step" data-step="6" hidden>
+          <h2>Draft ready<span class="hat-red">.</span></h2>
+          <p>Review and send your brief in your email app.</p>
+          <a class="hat-primary draft-link">Open draft again ↗</a>
+          <button class="hat-back" type="button" data-edit>Edit brief</button>
+        </section>
+        <div class="hat-actions" hidden><button class="hat-back" type="button">← Back</button><div class="hat-right"><span class="hat-key">Press Enter ↵</span><button class="hat-primary" type="submit" data-advance><span class="hat-next-label">Continue</span> <span>↗</span></button></div></div>
+      </form>
+    </div></div><a class="hat-email-link" href="mailto:hello@howaboutthat.in">hello@howaboutthat.in ↗</a></main></div>
+    
+  </div>
+</div>
+</body>
+</html>

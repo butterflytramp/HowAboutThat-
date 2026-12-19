@@ -1,0 +1,137 @@
+/* Approved four-dot menu and brief capsule; fixed to the viewport while scrolling. */
+html{scroll-padding-top:112px}
+.site-header{position:fixed;inset:0 0 auto;height:88px;width:100%;z-index:1000;background:#ff0004;color:#000;border-bottom:1px solid #0001;padding-inline:clamp(18px,2.5vw,42px)}
+.site-header .brand{color:#000}
+.site-header .header-right{margin-left:auto;gap:0}
+.site-header .menu-toggle{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:56px;height:56px;min-width:44px;min-height:44px;padding:8px;background:transparent;color:#000;border-radius:10px}
+.site-header .menu-toggle svg{display:block;width:40px;height:40px}
+.site-header .menu-toggle:hover{background:#0000000d}
+.site-header .header-brief{width:204px;height:44px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:5px 6px 5px 18px;border-radius:999px;border:1.5px solid #000;background:transparent;color:#000;text-decoration:none;font:400 14px/1 Geist,Arial,sans-serif;white-space:nowrap}
+.site-header .brief-arrow{display:grid;place-items:center;width:32px;height:32px;flex:none;border:1.5px solid currentColor;background:transparent;color:#000;border-radius:50%;font:24px/1 Geist,Arial,sans-serif}
+.site-header .header-brief:hover{background:#0000000a}
+.site-header .header-brief:focus-visible,.site-header .menu-toggle:focus-visible{outline:2px solid #000;outline-offset:4px}
+.menu-links a[href$="share-a-brief.html"] .menu-label{white-space:normal;max-width:6.5em}
+.menu-links a{font-size:clamp(38px,min(6.7vw,9dvh),150px)}
+@media(max-width:900px){.menu-links a{font-size:clamp(36px,min(12vw,9dvh),100px)}}
+@media(max-width:650px){html{scroll-padding-top:96px}.site-header{height:76px;padding-inline:16px}.site-header .brand{font-size:28px}.site-header .menu-toggle{width:48px;height:48px;padding:7px}.site-header .menu-toggle svg{width:34px;height:34px}.site-header .header-brief{width:140px;height:40px;font-size:12px;padding-left:13px;gap:7px}.site-header .brief-arrow{width:28px;height:28px;font-size:21px}}
+@media(max-width:480px){.site-header .brand{font-size:24px}.site-header .header-brief{width:clamp(112px,31vw,140px);font-size:10px;padding-left:10px;gap:5px}.site-header .brief-arrow{width:26px;height:26px;font-size:20px}.menu-links a{font-size:clamp(32px,min(14.4vw,8.7dvh),68px)}}
+@media(max-height:540px){.menu-links a{font-size:clamp(24px,7.2dvh,40px)}}
+
+/* Supplied HAT! artwork: transparent PNG, with no backing panel. */
+.site-header .brand{display:block;flex:0 0 auto;width:132px;height:65px;font-size:0!important;letter-spacing:0;background:transparent url("assets/hat-logo-transparent.png") center/contain no-repeat;text-decoration:none}
+.site-header .brand:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(max-width:650px){.site-header .brand{width:98px;height:49px}}
+@media(max-width:480px){.site-header .brand{width:90px;height:45px}}
+
+/* Option C on the hero variants. */
+.site-header[data-compact-on-scroll] {
+  transition: height 180ms ease-out;
+}
+
+.site-header[data-compact-on-scroll] .brand,
+.site-header[data-compact-on-scroll] .menu-toggle,
+.site-header[data-compact-on-scroll] .menu-toggle svg,
+.site-header[data-compact-on-scroll] .header-brief,
+.site-header[data-compact-on-scroll] .brief-arrow {
+  transition: width 180ms ease-out, height 180ms ease-out, font-size 180ms ease-out;
+}
+
+.site-header.is-slim {
+  height: 48px;
+}
+
+.site-header.is-slim .brand {
+  width: 73px;
+  height: 44px;
+}
+
+.site-header.is-slim .menu-toggle {
+  width: 44px;
+  height: 44px;
+}
+
+.site-header.is-slim .menu-toggle svg {
+  width: 23px;
+  height: 23px;
+}
+
+.site-header[data-compact-on-scroll] .header-brief {
+  position: relative;
+}
+
+.site-header.is-slim .header-brief {
+  width: 138px;
+  height: 30px;
+  padding: 0 6px 0 14px;
+  gap: 6px;
+  font-size: 11px;
+}
+
+.site-header.is-slim .header-brief::before {
+  content: "";
+  position: absolute;
+  inset: -7px 0;
+}
+
+.site-header.is-slim .brief-arrow {
+  width: 21px;
+  height: 21px;
+  font-size: 16px;
+}
+
+@media (max-width: 480px) {
+  .site-header.is-slim .header-brief {
+    width: clamp(104px, 28vw, 134px);
+    padding-left: 9px;
+    gap: 4px;
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header[data-compact-on-scroll],
+  .site-header[data-compact-on-scroll] .brand,
+  .site-header[data-compact-on-scroll] .menu-toggle,
+  .site-header[data-compact-on-scroll] .menu-toggle svg,
+  .site-header[data-compact-on-scroll] .header-brief,
+  .site-header[data-compact-on-scroll] .brief-arrow {
+    transition: none;
+  }
+}
+
+.site-header[data-home-header].is-past-hero {
+  background: #000;
+  color: #fff;
+  border-bottom-color: #ffffff24;
+}
+
+.site-header.is-past-hero .brand {
+  color: #fff;
+  /* Turn the red fill black and the original black linework white. */
+  filter: grayscale(1) brightness(4.7) invert(1);
+}
+
+.site-header.is-past-hero .menu-toggle,
+.site-header.is-past-hero .header-brief,
+.site-header.is-past-hero .brief-arrow {
+  color: #fff;
+}
+
+.site-header.is-past-hero .header-brief {
+  border-color: currentColor;
+}
+
+.site-header.is-past-hero .menu-toggle:hover,
+.site-header.is-past-hero .header-brief:hover {
+  background: #ffffff14;
+}
+
+.site-header.is-past-hero .menu-toggle:focus-visible,
+.site-header.is-past-hero .header-brief:focus-visible {
+  outline-color: currentColor;
+}
+
+/* RedHeroFold's pinned footer starts below its compact header. */
+body:has(.site-header[data-compact-on-scroll].is-slim) .wordmark-rollover {
+  --rollover-header-height: 48px;
+}

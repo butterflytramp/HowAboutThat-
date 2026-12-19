@@ -1,0 +1,15 @@
+.manifesto{position:relative;padding:7.5vw 5.8vw 9vw;background:#080808;color:#ff0004}
+/* Boldonse's tall glyphs need this line box to keep adjacent lines from colliding. */
+.manifesto-copy{width:100%;margin:0;text-align:center;font:400 5.1vw/1.5 Boldonse,Arial,sans-serif;letter-spacing:-.04em;text-wrap:pretty}
+.manifesto-copy p{font:inherit;margin:0}
+.manifesto-copy em{font:inherit;font-style:italic}
+.manifesto-word{display:inline-block;white-space:nowrap}
+.manifesto-ready .manifesto-letter{opacity:var(--letter-opacity,.17);color:inherit}
+.manifesto-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:480px){
+  .manifesto{padding:10vw 5vw 12vw}
+  .manifesto-copy{font-size:6.2vw}
+}
+@media(prefers-reduced-motion:reduce){
+  .manifesto-ready .manifesto-letter{opacity:1!important}
+}

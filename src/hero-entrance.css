@@ -1,0 +1,30 @@
+/* Approved Already there sequence. Normal document text stays selectable. */
+.hero-wide-statement.studio-hero{background:#ff0004;color:#000}
+.hero-wide-statement .studio-intro h1{font-family:Boldonse,sans-serif;font-weight:400;font-size:min(3.6875vw,5.9svh);line-height:1.5;letter-spacing:-.027em;width:65%}
+.hero-wide-statement .hero-line{display:block;width:max-content;max-width:none;white-space:nowrap;transform-origin:0 0}
+.hero-wide-statement .studio-positioning{color:#000}
+.hero-wide-statement .studio-actions a{color:#000;border-color:#000}
+.hero-wide-statement .studio-actions a:hover{background:#00000014;color:#000}
+@media(min-width:651px){
+ /* The lower images follow the CTA row in flow, so font and viewport changes cannot overlap them. */
+ .hero-wide-statement .studio-canvas{display:grid;grid-template-columns:28fr 26fr 38fr;grid-template-rows:auto minmax(0,1fr);column-gap:1vw;row-gap:clamp(24px,3svh,40px);padding:15svh 3% 5svh}
+ .hero-wide-statement .studio-intro{grid-column:1/-1;grid-row:1;position:relative;left:auto;top:auto;width:100%;min-width:0}
+ .hero-wide-statement .studio-photo-small,.hero-wide-statement .studio-letter-art{position:relative;left:auto;top:auto;width:100%;height:100%;min-height:0;grid-row:2}
+ .hero-wide-statement .studio-photo-small{grid-column:1}
+ .hero-wide-statement .studio-letter-art{grid-column:2}
+}
+.hat-intro-enabled .hero-wide-statement:not(.hero-is-settled) .studio-intro{position:static}
+.hat-intro-enabled .hero-wide-statement:not(.hero-is-settled) .studio-intro h1{position:absolute;left:50%;top:calc(50% + 44px);width:max-content;max-width:94%;font-size:min(7vw,11.2svh);line-height:1.5;transform:translate(-50%,-50%);text-align:center}
+.hat-intro-enabled .hero-wide-statement:not(.hero-is-settled) .hero-line{margin-inline:auto}
+.hat-intro-enabled .hero-wide-statement:not(.hero-sequence-complete) :is(.studio-positioning,.studio-actions,.studio-photo-small,.studio-letter-art,.studio-photo-team){opacity:0}
+@media(max-width:650px){
+ .hero-wide-statement .studio-intro h1{font-size:5.35vw;width:100%;line-height:1.5}
+ .hat-intro-enabled .hero-wide-statement:not(.hero-is-settled) .studio-intro h1{font-size:6.7vw;top:calc(50% + 38px);max-width:94%}
+}
+@media(prefers-reduced-motion:reduce){
+ .hat-intro-enabled .hero-wide-statement:not(.hero-is-settled) .studio-intro{position:absolute}
+ .hat-intro-enabled .hero-wide-statement:not(.hero-is-settled) .studio-intro h1{position:static;transform:none;text-align:left;font-size:min(3.6875vw,5.9svh);width:65%}
+ .hat-intro-enabled .hero-wide-statement:not(.hero-sequence-complete) :is(.studio-positioning,.studio-actions,.studio-photo-small,.studio-letter-art,.studio-photo-team){opacity:1}
+ .hat-intro-enabled .hero-wide-statement:not(.hero-is-settled) .hero-line{margin-inline:0}
+}
+@media(max-width:650px) and (prefers-reduced-motion:reduce){.hat-intro-enabled .hero-wide-statement:not(.hero-is-settled) .studio-intro h1{font-size:5.35vw;width:100%}}

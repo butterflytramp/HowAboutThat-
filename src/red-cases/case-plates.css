@@ -1,0 +1,92 @@
+/* Full-width artwork with the same uncropped, viewport-height fit as GDL. */
+.case-study[data-full-bleed] .case-main,
+.case-plate-gallery,
+.case-plate-gallery figure {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.case-study[data-full-bleed] :is(.case-opening-cover, .case-plate-gallery figure) {
+  display: grid;
+  place-items: center;
+  background:
+    var(--plate-left, none) left center / 51% 100% no-repeat,
+    var(--plate-right, none) right center / 51% 100% no-repeat,
+    white;
+}
+
+.case-study[data-full-bleed] :is(.case-opening-cover, .case-plate-gallery figure) img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  max-block-size: 100vh;
+  max-block-size: 100svh;
+  object-fit: contain;
+  object-position: center;
+  margin: 0;
+}
+
+.case-study[data-full-bleed] .case-opening-cover {
+  min-block-size: 0;
+  block-size: auto;
+}
+
+/* SandoWitch: use original image pixels, never stretched edge samples.
+   Photography can fill the fold with a uniform crop; packaging and identity
+   compositions retain their complete, natural aspect ratio. */
+.case-study[data-project="sandowitch"][data-full-bleed] :is(.case-opening-cover, .case-plate-gallery figure) {
+  background: none;
+  overflow: hidden;
+}
+.case-study[data-project="sandowitch"][data-full-bleed] :is(.case-opening-cover, .case-plate-gallery figure) > img {
+  object-fit: cover;
+  object-position: center;
+}
+.case-study[data-project="sandowitch"][data-full-bleed] .case-opening-cover > img {
+  object-position: center 35%;
+}
+.case-study[data-project="sandowitch"][data-full-bleed] .case-plate-gallery figure.sando-artwork-natural > img {
+  block-size: auto;
+  max-block-size: none;
+  object-fit: contain;
+}
+
+/* Keep the existing small uniform crop on the blue repeat, whose source
+   includes a stray edge sliver. */
+.case-study[data-project="sandowitch"] .case-plate-gallery figure.sando-blue-repeat {
+  overflow: hidden;
+  background: #2164ad;
+}
+.case-study[data-project="sandowitch"] .case-plate-gallery figure.sando-blue-repeat > img {
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.02);
+}
+
+/* The still photograph sets the fold dimensions and supplies the reduced-motion view. */
+.case-plate-gallery .sando-drinks {
+  position: relative;
+}
+.sando-drinks-lettering {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sando-drinks-lettering {
+    display: block;
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 51.09126984%; /* 772.5 of the original 1512 units */
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .sando-drinks-track {
+    animation: sando-type-left 6s linear infinite;
+  }
+}
+@keyframes sando-type-left {
+  to { transform: translateX(-309px); }
+}

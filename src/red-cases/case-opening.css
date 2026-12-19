@@ -1,0 +1,184 @@
+:root {
+  --case-opening-height: 100svh;
+}
+.case-opening {
+  isolation: isolate;
+}
+.case-opening-cover {
+  position: sticky;
+  inset-block-start: 0;
+  block-size: var(--case-opening-height);
+  min-block-size: 17rem;
+  margin: 0;
+  overflow: hidden;
+  background: #fff;
+}
+.case-opening-cover img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: 50% 42%;
+}
+.case-opening-intro {
+  position: relative;
+  z-index: 1;
+  background: #fff;
+  color: #000;
+}
+.case-opening-layout {
+  --case-intro-offset: 2.25rem;
+  display: grid;
+  grid-template-columns: minmax(0, .84fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(2rem, 5vw, 5rem);
+  max-inline-size: 100rem;
+  margin-inline: auto;
+  padding: calc(60px + clamp(2rem, 6svh, 4.25rem) + var(--case-intro-offset))
+    clamp(1.25rem, 4.7vw, 5rem) clamp(3rem, 7svh, 5rem);
+}
+.case-opening-name {
+  margin: 0;
+  font: 700 clamp(2.35rem, 5.3vw, 5.85rem)/.95 CaseGeist, Geist, Arial, sans-serif;
+  letter-spacing: -.06em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.case-opening-summary {
+  max-inline-size: 17ch;
+  margin: .75rem 0 0;
+  font: 600 clamp(1.35rem, 2.55vw, 2.5rem)/1.15 Geist, Arial, sans-serif;
+  letter-spacing: -.045em;
+}
+.case-opening-story > p {
+  max-inline-size: 48ch;
+  margin: 0;
+  color: #3c3c3c;
+  font: 400 clamp(1.4rem, 2.35vw, 2.15rem)/1.32 Geist, Arial, sans-serif;
+}
+.case-opening-story > p + p {
+  margin-block-start: .8em;
+}
+.case-opening-services {
+  margin-block-start: 2.2rem;
+}
+.case-opening-services h2,
+.case-opening-services li {
+  margin: 0;
+  font: 600 .875rem/1.35 Geist, Arial, sans-serif;
+  letter-spacing: .055em;
+  text-transform: uppercase;
+}
+.case-opening-services ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem 1rem;
+  margin: .8rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: #555;
+}
+@media (min-width: 741px) and (prefers-reduced-motion: no-preference) {
+  .case-opening-layout {
+    /* Shift the text within the same space so the rollover still fits. */
+    padding-block-end: calc(clamp(3rem, 7svh, 5rem) - var(--case-intro-offset));
+  }
+  .case-opening[data-rollover] {
+    block-size: calc(var(--case-opening-height) + clamp(28rem, 78svh, 56rem));
+  }
+  .case-opening[data-rollover] .case-opening-stage {
+    position: sticky;
+    inset-block-start: 0;
+    block-size: var(--case-opening-height);
+    overflow: clip;
+  }
+  .case-opening[data-rollover] .case-opening-stage > :is(.case-opening-cover, .case-opening-intro) {
+    position: absolute;
+    inset: 0;
+  }
+  .case-opening[data-rollover] .case-opening-intro {
+    clip-path: inset(var(--case-opening-inset, 100%) 0 0);
+  }
+}
+@media (max-width: 740px) {
+  .case-opening-cover {
+    block-size: auto;
+    min-block-size: 0;
+  }
+  .case-opening-cover img {
+    block-size: auto;
+  }
+  .case-opening-layout {
+    --case-intro-offset: 1rem;
+    grid-template-columns: minmax(0, 1fr);
+    padding-block-start: calc(clamp(2rem, 6svh, 4.25rem) + var(--case-intro-offset));
+  }
+  .case-opening-services {
+    margin-block-start: 1.65rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .case-opening-cover {
+    position: relative;
+    inset-block-start: auto;
+  }
+}
+
+/* Common collapsed description size across the red case studies. */
+.case-opening-intro[data-summary] {
+  block-size: 100svh;
+  overflow-y: auto;
+}
+@media (max-width: 740px) {
+  .case-opening-intro[data-summary] { block-size: 34rem; }
+}
+.case-summary-text, .case-story-full > p {
+  max-inline-size: 48ch;
+  margin: 0;
+  color: #3c3c3c;
+  font: 400 clamp(1.4rem, 2.35vw, 2.15rem)/1.32 Geist, Arial, sans-serif;
+}
+.case-summary-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+.case-story-button {
+  margin-top: .65rem;
+  padding: .3rem 0;
+  color: inherit;
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+  font: inherit;
+  cursor: pointer;
+}
+
+.case-story-full > p + p { margin-block-start: .8em; }
+.case-opening-story [hidden] { display: none; }
+.case-opening-intro[data-expanded] {
+  block-size: auto;
+  min-block-size: 100svh;
+  overflow: visible;
+}
+@media (max-width: 740px) {
+  .case-opening-intro[data-expanded] { min-block-size: 34rem; }
+}
+
+/* The entire exported artboard spans the page at its original ratio. */
+.case-study[data-natural-artwork] .case-opening .case-opening-cover {
+  position: relative;
+  display: block;
+  block-size: auto;
+  min-block-size: 0;
+}
+.case-study[data-natural-artwork] :is(.case-opening .case-opening-cover, .figma-gallery figure) img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  max-block-size: none;
+}

@@ -1,0 +1,53 @@
+
+/* The two ticker layers share the type scale and angle of the Adani artboard. */
+.adani-onboarding, .adani-fintech {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+.adani-onboarding {
+  aspect-ratio: 1512 / 422.393;
+  background: #1e2835;
+}
+.ticker-axis {
+  position: absolute;
+  top: 44%;
+  left: -6%;
+  width: 112%;
+  transform: translateY(-50%) rotate(4.51deg);
+}
+.ticker-track {
+  display: flex;
+  width: max-content;
+  white-space: nowrap;
+  font: italic 700 9.034vw/.804 "DM Sans", Arial, sans-serif;
+  letter-spacing: -.045em;
+  color: transparent;
+  -webkit-text-stroke: max(.5px, .055vw) #dbe0e6;
+  text-transform: uppercase;
+  animation: adani-ticker 26s linear infinite;
+}
+.ticker-track span { flex: none; }
+@keyframes adani-ticker { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track { animation: none; }
+}
+/* Keep every join in the closing illustration at the same horizontal scale. */
+.adani-closing-scene, .adani-scene-slice { width: 100%; margin: 0; padding: 0; }
+.adani-scene-slice { position: relative; overflow: hidden; line-height: 0; }
+.adani-scene-slice .adani-scene-art {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  max-height: none;
+  margin: 0;
+}
+.fintech-paper { position: absolute; inset: 0; width: 100%; height: 100%; }
+.adani-fintech {
+  position: absolute;
+  top: 68.7%;
+  height: 26%;
+}
+.adani-fintech .ticker-axis { top: 50%; }
+.adani-fintech .ticker-track { animation-direction: reverse; }

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <filter id="white-linework" color-interpolation-filters="sRGB">
+    <!-- Remove the opaque red fill while retaining anti-aliased black strokes. -->
+    <feColorMatrix in="SourceGraphic" type="matrix" result="linework" values="
+       0 0 0 0 1
+       0 0 0 0 1
+       0 0 0 0 1
+      -1 0 0 0 1" />
+    <feComposite in="linework" in2="SourceGraphic" operator="in" />
+  </filter>
+</svg>

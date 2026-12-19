@@ -1,0 +1,93 @@
+@font-face{font-family:Mono;src:url('assets/geist-mono.ttf');font-display:swap}
+.overprint-showcase{background:#fff;color:#000;--bar:0px;padding-top:3vw}.work-index{display:flex;justify-content:space-between;padding:0 2.5vw 3vw;font:10px Mono,monospace;color:#555}.work-index a{color:#000;text-decoration:none;border-bottom:1px solid #000;padding-bottom:5px}
+.overprint-showcase .case{position:relative;padding:0 2.5vw 20vh;border-bottom:1px solid #ddd;isolation:isolate}
+.overprint-showcase .title-page{position:sticky;top:calc(var(--bar) + 3vh);height:76vh;min-height:550px;padding-top:4vh;display:flex;flex-direction:column;justify-content:space-between;z-index:0}
+.overprint-showcase .case-meta{font:10px Mono,monospace;display:flex;align-items:center;gap:18px}
+.overprint-showcase .case-meta span:first-child{color:#777}
+.overprint-showcase .brand-name{font:400 13.7vw/1.22 Boldonse,sans-serif;letter-spacing:-.095em;position:absolute;top:10vh;left:-.5vw;margin:0;pointer-events:none}
+.overprint-showcase .brand-name span{display:block}
+.overprint-showcase .image-sequence{position:relative;z-index:2;padding-top:12vh;pointer-events:none}
+.overprint-showcase .work-image{position:relative;pointer-events:auto;background:#eee}
+.overprint-showcase .work-image img{display:block;width:100%;height:100%;object-fit:cover}
+.overprint-showcase .image-main{width:65%;margin-left:35%;aspect-ratio:1.5}
+.overprint-showcase .work-image figcaption{position:absolute;bottom:15px;left:15px;right:15px;display:flex;justify-content:space-between;font:10px Mono,monospace;color:#fff;mix-blend-mode:difference;pointer-events:none}
+.overprint-showcase .case-end{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;width:38%;margin:20px 0 0 5%;font:11px Mono,monospace}
+.overprint-showcase .case-end a{text-decoration:none;border-bottom:1px solid currentColor;padding:8px 0}
+.overprint-showcase .case-end a:hover{color:var(--red)}
+.overprint-showcase .case+.case{padding-top:6vh}
+@media(min-width:1900px){.overprint-showcase .brand-name{font-size:13vw}
+.overprint-showcase .title-page{min-height:750px}}
+@media(max-width:900px) and (min-width:651px){.overprint-showcase .title-page{height:70vh;min-height:520px}
+.overprint-showcase .brand-name{font-size:15vw;top:14vh}
+.overprint-showcase .image-main{width:66%;margin-left:34%;aspect-ratio:1}}
+@media(max-width:650px){.overprint-showcase .case{padding:0 5% 12vh}
+.overprint-showcase .title-page{height:70svh;min-height:480px;top:calc(var(--bar) + 15px);padding-top:24px}
+.overprint-showcase .case-meta{font-size:9px;gap:12px}
+.overprint-showcase .brand-name{font-size:21vw;top:16vh;left:0;line-height:1.22;letter-spacing:-.1em}
+.overprint-showcase .image-sequence{padding-top:10vh}
+.overprint-showcase .image-main{width:88%;margin-left:12%;aspect-ratio:.86}
+.overprint-showcase .case-end{width:70%;margin-left:0;font-size:9px}
+.overprint-showcase .work-image figcaption{font-size:9px;left:10px;right:10px;bottom:12px}
+.overprint-showcase .case+.case{padding-top:2vh}}
+@media(prefers-reduced-motion:reduce){.overprint-showcase .title-page{position:relative;top:auto}}
+.overprint-showcase .case{scroll-margin-top:calc(var(--bar) + 20px)}
+.overprint-showcase .title-page{height:76vh;min-height:580px;display:block;padding-top:4vh}
+.overprint-showcase .case-meta{position:relative;z-index:1;min-height:24px;flex-wrap:wrap;row-gap:10px}
+.overprint-showcase .case-meta a{margin-left:auto;color:#000;font:11px Geist,sans-serif;text-underline-offset:4px}
+.overprint-showcase .brand-name{position:relative;top:auto;left:auto;margin-top:5vh;font-size:13vw;line-height:1.24;letter-spacing:-.095em;width:max-content;max-width:100%}
+.overprint-showcase .image-sequence{padding-top:8vh}
+.overprint-showcase .description-banner{position:relative;z-index:3;width:100%;margin-top:16vh;padding:2.5vw;background:var(--poster-paper);color:var(--poster-ink);scroll-margin-top:calc(var(--bar) + 25px);border:1px solid transparent}
+.overprint-showcase .poster-head,.overprint-showcase .poster-foot{display:flex;align-items:center;justify-content:space-between;gap:25px;font:10px/1.5 Mono,monospace}
+.overprint-showcase .poster-head{padding-bottom:2vw}
+.overprint-showcase .poster-foot{border-top:1px solid currentColor;padding-top:20px;margin-top:30px}
+.overprint-showcase .poster-foot a{text-decoration:none;white-space:nowrap;border-bottom:1px solid currentColor}
+.overprint-showcase .poster-statement{font:400 5.7vw/1.25 Boldonse,sans-serif;letter-spacing:-.075em;margin:0 0 25px;overflow-wrap:normal}
+.overprint-showcase .poster-statement span{display:block}
+.overprint-showcase .poster-intro p{font:clamp(22px,2.9vw,48px)/1.1 Geist, Arial, sans-serif;max-width:800px}
+.overprint-showcase .poster-copy{margin:30px 0 0 40%;max-width:60%;display:grid;grid-template-columns:90px 1fr;gap:24px}
+.overprint-showcase .poster-copy>span{font:10px/1.5 Mono,monospace}
+.overprint-showcase .poster-copy p{font:clamp(13px,1.25vw,21px)/1.45 Geist,Arial,sans-serif}
+.overprint-showcase .case-end{width:100%;margin:22px 0 0;font-size:11px}
+.overprint-showcase .case-end>span{color:#666}
+.overprint-showcase .description-banner{background:#050505;color:var(--poster-paper);padding:2vw;display:grid;grid-template-columns:1fr 1fr;gap:2vw}
+.overprint-showcase .poster-head,.overprint-showcase .poster-statement,.overprint-showcase .poster-foot{grid-column:1/-1}
+.overprint-showcase .poster-head{padding-bottom:5px}
+.overprint-showcase .poster-statement{font-size:5.2vw;line-height:1.3;margin:0;display:flex;flex-direction:column;align-items:flex-start;gap:.4vw}
+.overprint-showcase .poster-statement span{background:var(--poster-paper);color:#050505;padding:0 1.2vw}
+.overprint-showcase .poster-intro{border:1px solid currentColor;padding:2vw;display:flex;align-items:center}
+.overprint-showcase .poster-intro p{font-size:2.8vw}
+.overprint-showcase .poster-copy{margin:0;max-width:none;display:block;padding:2vw;border:1px solid currentColor}
+.overprint-showcase .poster-copy p{margin-top:16px}
+.overprint-showcase .poster-foot{margin:0;padding-top:20px}
+@media(min-width:1900px){.overprint-showcase .title-page{min-height:750px}
+.overprint-showcase .brand-name{font-size:12vw}
+.overprint-showcase .poster-statement{font-size:5.5vw}}
+@media(max-width:950px) and (min-width:651px){.overprint-showcase .title-page{height:68vh;min-height:500px}
+.overprint-showcase .brand-name{font-size:14vw}
+.overprint-showcase .poster-statement{font-size:5.4vw}
+.overprint-showcase .poster-copy{margin-left:20%;max-width:80%}}
+@media(max-width:650px){.overprint-showcase .title-page{height:65svh;min-height:440px;padding-top:24px}
+.overprint-showcase .brand-name{font-size:20vw;margin-top:9vh;line-height:1.24}
+.overprint-showcase .case-meta{font-size:8px;gap:10px}
+.overprint-showcase .case-meta a{font-size:9px}
+.overprint-showcase .image-sequence{padding-top:8vh}
+.overprint-showcase .description-banner{margin-top:12vh;padding:22px 5%;scroll-margin-top:calc(var(--bar) + 15px)}
+.overprint-showcase .poster-head,.overprint-showcase .poster-foot{font-size:8px;gap:12px;align-items:flex-start}
+.overprint-showcase .poster-head{padding-bottom:25px}
+.overprint-showcase .poster-statement{font-size:5.8vw;line-height:1.3;letter-spacing:-.07em;margin-bottom:25px}
+.overprint-showcase .poster-intro p{font-size:28px;line-height:1.1}
+.overprint-showcase .poster-copy{margin:25px 0 0;max-width:none;display:block}
+.overprint-showcase .poster-copy>span{font-size:9px}
+.overprint-showcase .poster-copy p{font-size:13px;margin-top:10px;line-height:1.5}
+.overprint-showcase .poster-foot{margin-top:25px;padding-top:15px;flex-wrap:wrap}
+.overprint-showcase .poster-foot a{font-size:10px}
+.overprint-showcase .case-end{font-size:9px;margin-top:18px}
+.overprint-showcase .description-banner{padding:18px 4%;gap:18px;grid-template-columns:1fr}
+.overprint-showcase .poster-statement{font-size:5.5vw;line-height:1.35;gap:5px}
+.overprint-showcase .poster-statement span{padding:2px 6px}
+.overprint-showcase .poster-intro,.overprint-showcase .poster-copy{padding:18px;grid-column:1/-1}
+.overprint-showcase .poster-intro p{font-size:28px}
+.overprint-showcase .poster-copy p{margin-top:12px}}
+@media(prefers-reduced-motion:reduce){.overprint-showcase .title-page{position:relative;top:auto}}
+.overprint-showcase .title-page{top:3vh}.overprint-showcase .case{border-bottom:0}.overprint-showcase .case:last-child{padding-bottom:10vh}.overprint-showcase .poster-intro{border:1px solid currentColor}.overprint-showcase .case-end a:hover{color:var(--red)}
+@media(max-width:650px){.overprint-showcase{padding-top:35px}.work-index{padding:0 5% 20px}.overprint-showcase .title-page{top:15px}}

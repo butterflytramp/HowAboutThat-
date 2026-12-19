@@ -1,0 +1,175 @@
+.figma-gallery > figure { grid-template-columns: minmax(0, 1fr); }
+
+/* The image box shrinks to the viewport. Contain keeps the entire artboard in it. */
+.case-study[data-natural-artwork] :is(.case-opening .case-opening-cover, .figma-gallery figure) .plate-art {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  min-block-size: 0;
+  max-block-size: var(--plate-max-height, 100vh);
+  max-block-size: var(--plate-max-height, 100svh);
+  object-fit: contain;
+  object-position: center;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+.case-study[data-natural-artwork] .case-opening-intro {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  block-size: 100vh;
+  block-size: 100dvh;
+  min-block-size: 0;
+  overflow-y: auto;
+}
+/* Desktop coordinates follow the 1512px case-study frames. The description
+   occupies a full viewport and the two text columns stay aligned at the top. */
+.case-opening-layout {
+  --intro-left: 6.432%;
+  --intro-top: min(6.442vw, 97.41px);
+  display: grid;
+  grid-template-columns: var(--intro-left) minmax(0, 32.694%) 4.183% minmax(0, 38.923%) 1fr;
+  gap: 0;
+  align-items: start;
+  box-sizing: border-box;
+  flex: none;
+  inline-size: 100%;
+  max-inline-size: 94.5rem;
+  margin: 0 auto;
+  padding: var(--intro-top) 0 min(3.69vw, 55.8px);
+}
+[data-project="salwan"] .case-opening-layout {
+  --intro-left: 8.932%;
+  --intro-top: min(12.75vw, 192.8px, 22svh);
+}
+.case-opening-heading {
+  grid-column: 2;
+  container-type: inline-size;
+}
+.case-opening-story { grid-column: 4; }
+.case-opening-name {
+  font-size: clamp(2.1rem, 4.434vw, 67.045px);
+  overflow-wrap: normal;
+  word-break: normal;
+}
+[data-project="cherrypickers"] .case-opening-name {
+  font-size: min(4.1vw, 62px);
+  font-size: min(4.434vw, 12.45cqi, 67.045px);
+  white-space: nowrap;
+}
+.case-opening-summary {
+  margin-top: min(.794vw, 12px);
+  max-inline-size: min(24.77vw, 374.51px);
+  font-size: clamp(1.35rem, 2.133vw, 32.257px);
+  line-height: 1.15;
+}
+.case-description-copy p {
+  max-inline-size: 100%;
+  margin: 0;
+  color: #3c3c3c;
+  font: 400 clamp(1.35rem, 1.966vw, 29.728px)/1.32 Geist, Arial, sans-serif;
+}
+.figma-gallery { padding-top: min(6.25vw, 94.5px); background-color: #fff; }
+
+.case-description-details summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: .35rem;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+  cursor: pointer;
+  list-style: none;
+}
+.case-description-details summary::-webkit-details-marker { display: none; }
+.case-description-details summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.case-description-details .when-open,
+.case-description-details[open] .when-closed { display: none; }
+.case-description-details[open] .when-open { display: inline; }
+.case-description-details p { margin-block-start: .5rem; }
+.case-study:has(.case-main > .case-opening) .site-header:not(.is-past-cover):not(.is-slim)::before { content: none; }
+@media (min-width: 741px) {
+  .case-study:is([data-project="salwan"], [data-project="docveda"]) .site-header:not(.is-slim):not(.is-past-cover):not(:focus-within) {
+    opacity: 0;
+    pointer-events: none;
+  }
+  [data-project="cherrypickers"] .site-header:not(.is-slim) .menu-toggle { position: absolute; left: 50%; transform: translateX(-50%); }
+  [data-project="cherrypickers"] .site-header:not(.is-slim) { height: clamp(76px, 6.96vw, 105px); }
+  [data-project="cherrypickers"] .site-header:not(.is-slim) .header-brief { width: clamp(155px, 16.13vw, 244px); }
+}
+@media (max-width: 740px) {
+  .case-opening-layout,
+  [data-project="salwan"] .case-opening-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.8rem;
+    padding: clamp(3rem, 9svh, 5rem) 6vw 2rem;
+  }
+  .case-opening-heading, .case-opening-story { grid-column: 1; }
+  .case-opening-name { font-size: clamp(2.1rem, 8.4vw, 3.6rem); }
+  [data-project="cherrypickers"] .case-opening-name {
+    font-size: 8.4vw;
+    font-size: min(9.6vw, 12.45cqi, 3.6rem);
+  }
+  .case-opening-summary { max-inline-size: 23ch; margin-top: .6rem; }
+}
+
+/* Keep the project stories and their first banners together. */
+.case-study:is([data-project="cherrypickers"], [data-project="docveda"]) .case-opening-intro {
+  block-size: auto;
+  overflow: visible;
+}
+:is([data-project="cherrypickers"], [data-project="docveda"]) .case-opening-layout {
+  padding-block-end: clamp(12px, 1.5vw, 24px);
+}
+:is([data-project="cherrypickers"], [data-project="docveda"]) .figma-gallery { padding-block-start: 0; }
+
+.cherry-icon-grid {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  place-items: center;
+  gap: clamp(12px, 3vw, 48px);
+  width: min(100%, 1280px);
+  padding: clamp(24px, 4.5vw, 68px) 5%;
+}
+/* Match the lavender discs. Each animation keeps its own transparent canvas. */
+.cherry-icon-cell {
+  display: block;
+  position: relative;
+  width: min(100%, 256px, 34svh);
+  aspect-ratio: 1;
+}
+.case-study[data-project="cherrypickers"] .cherry-icon-cell img {
+  position: absolute;
+  height: auto;
+}
+.case-study[data-project="cherrypickers"] .figma-gallery .cherry-icons .icon-still {
+  display: none;
+}
+@media (max-width: 580px) {
+  .cherry-icon-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cherry-icon-cell { width: min(100%, 256px, 30svh); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cherry-icon-grid { display: none; }
+  .case-study[data-project="cherrypickers"] .figma-gallery .cherry-icons .icon-still {
+    display: block;
+  }
+}
+
+/* The identity artwork follows the full-width Figma frame through the scroll. */
+.doc-identity-frame { --plate-max-height: none; }
+@media (min-aspect-ratio: 1512/1558) {
+  [data-project="docveda"] .figma-gallery .doc-logo-system > img {
+    width: min(100%, 97.05svh);
+  }
+}
+
+/* Keep adjacent slices at the same scale, including the long mobile UI compositions. */
+.case-study.case-art-sequence { --plate-max-height: none; }
+.case-study.case-art-sequence .figma-gallery { padding-block-start: 0; }
+.case-study.case-art-sequence .case-opening-intro { block-size: auto; overflow: visible; }

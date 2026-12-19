@@ -1,0 +1,31 @@
+/* Compact footer studies using the existing RedHeroFold strip type scale. */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { min-height: 0; margin: 0; background: #000; }
+body { color: #fff; }
+.concept { display: flex; min-height: 0; padding: 0; }
+.footer-logo-area { display: flex; flex: 0 0 auto; min-height: 0; align-items: center; }
+.footer-concept-mark { display: block; height: auto; }
+.concept .stacked-footer { flex: 0 0 auto; min-width: 0; width: 100%; }
+
+.footer-option-horizontal .concept { flex-direction: column; width: 100%; }
+.footer-option-horizontal .footer-logo-area { justify-content: center; padding: clamp(1rem, 2vw, 2rem) clamp(1.5rem, 2.37vw, 3rem); }
+.footer-option-horizontal .footer-concept-mark--horizontal { width: 100%; max-width: none; }
+
+.footer-option-vertical .concept { display: grid; grid-template-columns: minmax(16rem, .52fr) minmax(0, 1fr); align-items: stretch; width: 100%; }
+.footer-option-vertical .footer-logo-area { grid-column: 1; grid-row: 1; justify-content: center; padding: clamp(1.5rem, 2.37vw, 3rem); }
+.footer-option-vertical .footer-concept-mark--vertical { width: clamp(13rem, 25vw, 30rem); max-width: 100%; max-height: 100%; object-fit: contain; }
+.footer-option-vertical .stacked-footer { grid-column: 2; grid-row: 1; grid-template-columns: minmax(0, .9fr) minmax(0, .7fr) minmax(0, .46fr); }
+
+@media (max-width: 65rem) {
+  .footer-option-vertical .concept { grid-template-columns: minmax(12rem, .45fr) minmax(0, 1fr); }
+  .footer-option-vertical .stacked-footer { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .footer-option-vertical .stacked-footer__meta { grid-column: 1 / -1; justify-items: start; text-align: left; }
+}
+@media (max-width: 38rem) {
+  .footer-option-horizontal .footer-logo-area { padding: 1.25rem 1.5rem; }
+  .footer-option-vertical .concept { grid-template-columns: 1fr; }
+  .footer-option-vertical .footer-logo-area { grid-column: 1; grid-row: 1; justify-content: start; padding: 1.5rem; }
+  .footer-option-vertical .footer-concept-mark--vertical { width: min(58vw, 16rem); }
+  .footer-option-vertical .stacked-footer { grid-column: 1; grid-row: 2; grid-template-columns: 1fr; }
+  .footer-option-vertical .stacked-footer__meta { grid-column: 1; }
+}

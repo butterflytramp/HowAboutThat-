@@ -1,0 +1,101 @@
+/* The source artboards determine both the order and the internal crops. */
+.figma-gallery,
+.figma-gallery > figure {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.figma-gallery > figure {
+  display: grid;
+  place-items: center;
+  background:
+    var(--plate-left) left center / 51% 100% no-repeat,
+    var(--plate-right) right center / 51% 100% no-repeat;
+}
+.plate-content {
+  position: relative;
+  width: min(100%, calc(100vh * var(--panel-ratio)));
+  width: min(100%, calc(100svh * var(--panel-ratio)));
+  aspect-ratio: var(--panel-ratio);
+}
+.plate-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+}
+.figma-gallery + .case-next-showcase { margin-top: 0; }
+
+/* Anchor the existing animated artwork to the five cards in the Figma plate. */
+.figma-gallery #kula-passing-glimpse,
+.figma-gallery #kula-passing-glimpse .km-fold {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  display: block;
+  overflow: hidden;
+  background: transparent;
+}
+.figma-gallery #kula-passing-glimpse .km-fold .km-card {
+  position: absolute;
+  left: var(--card-x);
+  top: var(--card-y);
+  width: var(--card-width);
+  height: var(--card-height);
+  margin: 0;
+}
+.figma-gallery #kula-passing-glimpse .km-toggle {
+  right: min(12px, 2%);
+  bottom: min(10px, 1%);
+}
+
+/* Keep the whole original composition within a fold. Nine-slice painting
+   preserves the centre scale while widening the outer margins on wide screens. */
+.case-study[data-natural-artwork] :is(.case-opening-cover, .figma-gallery figure)[style] {
+  position: relative;
+  width: 100%;
+  height: min(calc(100vw / var(--banner-ratio)), 100svh);
+  overflow: hidden;
+}
+.case-study[data-natural-artwork] :is(.case-opening-cover, .figma-gallery figure)[style]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-image-source: var(--banner-art);
+  border-image-slice: 0 16% fill;
+  border-image-width: 0 max(16vw, calc(50vw - 34svh * var(--banner-ratio)));
+  border-image-repeat: stretch;
+}
+.case-study[data-natural-artwork] :is(.case-opening .case-opening-cover, .figma-gallery figure)[style] > img {
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Keep both Vista wordmarks on one uniformly scaled artboard. */
+.case-study[data-natural-artwork] .figma-gallery figure.proportional-banner::after {
+  content: none;
+}
+.case-study[data-natural-artwork] .figma-gallery figure.proportional-banner[style] > img {
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Centre UI plates on their own backgrounds and crop photographic mockups as one image. */
+.case-study[data-natural-artwork] figure.case-artboard[style]::after { content: none; }
+.case-study[data-natural-artwork] :is(.case-opening, .figma-gallery) figure.case-artboard[style] > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.case-study[data-natural-artwork] :is(.case-opening, .figma-gallery) figure.artboard-photo[style] > img {
+  object-fit: cover;
+  object-position: center;
+}

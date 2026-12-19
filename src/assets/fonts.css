@@ -1,0 +1,31 @@
+@font-face {
+  font-family: 'Coral Pixels';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(coral-pixels.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Gasoek One';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(gasoek-one.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(geist-mono.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Geom';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(geom.ttf) format('truetype');
+}
+body {
+  --google-font-color-coralpixels:none;
+}

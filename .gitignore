@@ -1,0 +1,14 @@
+# Keep this working copy's historical exports and private chat notes local.
+# Only the current website and its public handover files belong in the repo.
+/*
+!/.gitignore
+!/README.md
+!/src/
+!/docs/
+/docs/*
+!/docs/source-sync.md
+
+.DS_Store
+__pycache__/
+
+# The original July prototype is already tracked and remains in Git history.

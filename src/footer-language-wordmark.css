@@ -1,0 +1,114 @@
+@font-face {
+  font-family: "Footer Devanagari";
+  src: url("assets/footer-languages/noto-hi.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+.footer-language-wordmark text[lang="hi"] {
+  font-family: "Footer Devanagari", sans-serif;
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: "Footer Malayalam";
+  src: url("assets/footer-languages/noto-ml.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+.footer-language-wordmark text[lang="ml"] {
+  font-family: "Footer Malayalam", sans-serif;
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: "Footer Bengali";
+  src: url("assets/footer-languages/noto-bn.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+.footer-language-wordmark text[lang="bn"] {
+  font-family: "Footer Bengali", sans-serif;
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: "Footer Gujarati";
+  src: url("assets/footer-languages/noto-gu.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+.footer-language-wordmark text[lang="gu"] {
+  font-family: "Footer Gujarati", sans-serif;
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: "Footer Gurmukhi";
+  src: url("assets/footer-languages/noto-pa.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+.footer-language-wordmark text[lang="pa"] {
+  font-family: "Footer Gurmukhi", sans-serif;
+  font-weight: 700;
+}
+
+.footer-language-wordmark {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  align-self: start;
+  min-width: 0;
+  color: #ff1518;
+}
+
+.footer-language-wordmark svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(15vw, 23svh);
+  fill: currentColor;
+  overflow: visible;
+  font-family: Boldonse, sans-serif;
+}
+
+.footer-language-wordmark text {
+  visibility: hidden;
+}
+
+.footer-language-wordmark text.is-active {
+  visibility: visible;
+}
+
+.wordmark-rollover .footer-rollover__stage > .stacked-footer--languages {
+  grid-template-rows: minmax(min-content, 1fr) auto;
+  padding-block-start: clamp(2rem, 4.2vw, 4rem);
+  row-gap: clamp(1rem, 2.5vh, 2rem);
+}
+
+.wordmark-rollover .footer-rollover__stage > .stacked-footer--languages > .stacked-footer__nav,
+.wordmark-rollover .footer-rollover__stage > .stacked-footer--languages > .stacked-footer__meta {
+  grid-row: 2;
+}
+
+@media (max-width: 650px) {
+  .wordmark-rollover .footer-rollover__stage > .stacked-footer--languages {
+    grid-template-rows: minmax(min-content, 1fr) auto auto;
+  }
+
+  .wordmark-rollover .footer-rollover__stage > .stacked-footer--languages > .stacked-footer__meta {
+    grid-row: 3;
+  }
+}
+
+@media (max-height: 550px) {
+  .wordmark-rollover .footer-rollover__stage > .stacked-footer--languages {
+    padding-block-start: 1.5rem;
+  }
+}
+
+@media (max-height: 550px) {
+  .wordmark-rollover .footer-rollover__stage[data-footer-covered] > .stacked-footer--languages {
+    overflow: auto;
+    align-content: safe end;
+  }
+}

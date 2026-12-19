@@ -1,0 +1,22 @@
+.case-study[data-project="pl-capital"] .case-opening-cover {
+  background: #15137b;
+}
+
+.case-study[data-project="pl-capital"] .case-opening-cover img {
+  object-fit: contain;
+}
+
+.pl-capital-gallery {
+  background: #fff;
+  padding-block-start: clamp(2rem, 6.25vw, 6rem);
+}
+
+.pl-capital-gallery figure {
+  margin: 0;
+}
+
+.pl-capital-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+}

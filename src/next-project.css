@@ -1,0 +1,132 @@
+/* Approved overlapping Solvecube case-study invitation. */
+.next-project.next-project-overlap {
+  position: relative;
+  container-type: size;
+  height: calc(100svh - 88px);
+  min-height: 560px;
+  padding: 0;
+  overflow: hidden;
+  border-top: 0;
+  background: #f1f1f1;
+  color: #080808;
+  scroll-margin-top: -24px;
+}
+
+.next-project-overlap > .next-project-link {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.next-project-overlap .next-project-kicker {
+  position: absolute;
+  left: 3.125%;
+  top: 4.2%;
+  margin: 0;
+  font: 400 clamp(11px, .875vw, 16px)/1.4 'Geist Mono', monospace;
+}
+
+.next-project-overlap .next-project-description {
+  position: absolute;
+  left: 3.125%;
+  top: 7.8%;
+  max-width: 70%;
+  margin: 0;
+  font: 400 clamp(16px, 1.5vw, 26px)/1.4 Geist, Arial, sans-serif;
+  letter-spacing: -.02em;
+}
+
+.next-project-overlap .next-project-title {
+  position: absolute;
+  left: 3.125%;
+  top: 15%;
+  margin: 0;
+  font: 400 min(17.2vw, 27.52cqh)/1.23 Boldonse, sans-serif;
+  letter-spacing: -.045em;
+}
+
+.next-project-title > span { display: block; }
+
+.next-project-overlap .next-project-arrow {
+  position: absolute;
+  top: 9.9%;
+  right: 3.75%;
+  display: grid;
+  place-items: center;
+  width: min(8.4375vw, 13.5cqh);
+  min-width: 64px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #080808;
+  color: #f1f1f1;
+}
+
+.next-project-arrow svg {
+  display: block;
+  width: 60%;
+  height: 60%;
+  transition: transform .2s ease;
+}
+
+.next-project-overlap .next-project-image {
+  position: absolute;
+  z-index: 1;
+  top: 42%;
+  right: 0;
+  width: 55.625%;
+  height: 50.1%;
+  margin: 0;
+  aspect-ratio: auto;
+}
+
+.next-project-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.next-project-overlap .next-project-cta {
+  position: absolute;
+  left: 3.125%;
+  bottom: 5.2%;
+  display: inline-flex;
+  align-items: center;
+  gap: 1.4vw;
+  min-height: 44px;
+  height: clamp(44px, 3.625vw, 64px);
+  padding: 0 1.375vw;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  font: 400 clamp(13px, 1vw, 18px)/1.2 Geist, Arial, sans-serif;
+  white-space: nowrap;
+}
+
+.next-project-cta svg { width: 25px; height: 25px; }
+.next-project-link:hover .next-project-arrow svg { transform: translate(2px, -2px); }
+.next-project-overlap > .next-project-link:focus-visible { outline: 3px solid #080808; outline-offset: -6px; }
+
+@media (max-width: 650px) {
+  .next-project.next-project-overlap {
+    height: calc(100svh - 76px);
+    min-height: 540px;
+    scroll-margin-top: -20px;
+  }
+
+  .next-project-overlap .next-project-kicker { left: 6%; top: 4.2%; font-size: 10px; }
+  .next-project-overlap .next-project-description { left: 6%; top: 8.5%; max-width: 82%; font-size: 15px; }
+  .next-project-overlap .next-project-title { left: 6%; top: 22%; font-size: 25vw; line-height: 1.23; letter-spacing: -.055em; }
+  .next-project-overlap .next-project-arrow { top: 10.5%; right: 6%; width: 58px; min-width: 58px; }
+  .next-project-overlap .next-project-image { top: 48%; width: 82%; height: 37%; }
+  .next-project-overlap .next-project-cta { left: 6%; bottom: 4%; gap: 16px; padding: 0 16px; height: 44px; font-size: 13px; }
+  .next-project-cta svg { width: 21px; height: 21px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .next-project-arrow svg { transition: none; }
+  .next-project-link:hover .next-project-arrow svg { transform: none; }
+}
