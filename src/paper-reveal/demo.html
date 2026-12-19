@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper reveal demo</title>
+<style>
+  :root { --red: #D93F2E; --paper: #F4F0E4; --ink: #151412; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: var(--red); font-family: Helvetica, Arial, sans-serif; color: var(--ink);
+         display: grid; grid-template-columns: minmax(320px, 520px) 1fr; gap: 48px; align-items: center; padding: 48px 56px; }
+  .card { background: var(--paper); border-radius: 8px; padding: 32px 36px; min-height: 520px; display: flex; flex-direction: column;
+          box-shadow: 0 12px 30px rgba(0,0,0,.18); }
+  .meta { display: flex; justify-content: space-between; font: 600 14px/1 ui-monospace, monospace; letter-spacing: .12em;
+          padding-bottom: 20px; border-bottom: 1px solid #b9b19c; }
+  h1 { font-size: 56px; letter-spacing: -.04em; margin: 40px 0 0; line-height: 1; }
+  .spacer { flex: 1; }
+  .nav { display: flex; justify-content: space-between; align-items: center; }
+  button { font: 600 18px/1 inherit; cursor: pointer; border: 0; }
+  .back { background: none; padding: 12px 0; }
+  .next { background: var(--ink); color: #fff; border-radius: 999px; padding: 20px 30px; }
+  button:disabled { opacity: .35; cursor: default; }
+  canvas { width: 100%; max-width: 640px; height: auto; justify-self: center; }
+  @media (max-width: 800px) { body { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="meta"><span>YOUR BRIEF</span><span id="count">01 / 05</span></div>
+    <h1 id="title">Who are you?</h1>
+    <div class="spacer"></div>
+    <div class="nav">
+      <button class="back" id="back">&larr; Back</button>
+      <button class="next" id="next">Next</button>
+    </div>
+  </div>
+  <canvas id="paper" aria-hidden="true"></canvas>
+
+  <script src="paper-reveal.js"></script>
+  <script>
+    var titles = ['Who are you?', 'What are you making?', 'Who is it for?', 'When do you need it?', 'Brief complete!'];
+    var step = 1;
+    var paper = new PaperReveal(document.getElementById('paper'), { path: 'frames/f_{n}.webp' });
+    paper.ready.then(function () { paper.goToStep(step); });   // plays 0 to 1 on arrival
+
+    function render() {
+      document.getElementById('count').textContent = '0' + step + ' / 05';
+      document.getElementById('title').textContent = titles[step - 1];
+      document.getElementById('back').disabled = step === 1;
+      document.getElementById('next').textContent = step === 5 ? 'Replay' : 'Next';
+      paper.goToStep(step);
+    }
+    document.getElementById('next').onclick = function () {
+      if (step === 5) { step = 1; paper.setStep(0); } else { step++; }
+      render();
+    };
+    document.getElementById('back').onclick = function () { if (step > 1) { step--; render(); } };
+    render();
+  </script>
+</body>
+</html>
