@@ -1,0 +1,45 @@
+.local-drop-stage {
+  position: relative;
+  isolation: isolate;
+}
+
+.figma-gallery .local-drop-stage > figure {
+  margin: 0;
+}
+
+.local-drop-cutout {
+  display: none;
+}
+
+.local-drop-stage.is-animated .local-drop-source::after {
+  content: none;
+}
+
+.local-drop-stage.is-animated .local-drop-source::before {
+  content: "";
+  position: absolute;
+  inset: 0 50% 0 0;
+  z-index: 1;
+  background: #d35d46;
+}
+
+.local-drop-stage.is-animated .local-drop-cutout {
+  display: block;
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  top: 7%;
+  width: 35%;
+  height: auto;
+  max-width: none;
+  pointer-events: none;
+  transform: translate3d(0, var(--drop-y, 0px), 0);
+  will-change: transform;
+}
+
+@media (max-width: 740px) {
+  .local-drop-stage.is-animated .local-drop-cutout {
+    width: 39%;
+    top: 7%;
+  }
+}
