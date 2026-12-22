@@ -7,3 +7,19 @@
 .case-auto-scroll[data-format="square"] .case-auto-scroll-track img { height: clamp(240px, 36vw, 500px); }
 .case-auto-scroll-track figure { flex: none; margin: 0; }
 .case-auto-scroll-track [aria-hidden="true"] { pointer-events: none; }
+
+.figma-gallery > .case-auto-scroll--gallery {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: min(55.55vw, 100svh);
+  min-height: 260px;
+  padding: 0;
+  background: #26052f;
+}
+.case-auto-scroll--gallery .case-auto-scroll-window { width: 100%; scrollbar-width: none; }
+.case-auto-scroll--gallery .case-auto-scroll-window::-webkit-scrollbar { display: none; }
+.case-auto-scroll--gallery .case-auto-scroll-track { padding-inline: 22vw; }
+.case-auto-scroll--gallery .case-auto-scroll-track img {
+  height: min(34vw, 68svh);
+}
