@@ -125,3 +125,6 @@ html:has(.red-work-page) {
     transition: none;
   }
 }
+
+.work-sector-links { display:flex; flex-wrap:wrap; align-items:center; gap:12px 26px; padding:18px var(--work-gutter); font:600 15px/1.35 Geist,Arial,sans-serif; border-top:1px solid currentColor; }
+.work-sector-links a {color:inherit; text-decoration:underline; text-underline-offset:.2em;}

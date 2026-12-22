@@ -1,4 +1,4 @@
-/* RedHeroFold only: statement, looping stairs and scattered discipline previews. */
+/* RedHeroFold only: statement and looping stairs. */
 .hat-red-stair-hero #studio.studio-hero{--hu:calc(100vw / 1600);position:relative;display:block;height:100svh;min-height:660px;padding:0;overflow:hidden;border-radius:0;background:#ff0004;color:#000;isolation:isolate}
 .hat-red-stair-hero #studio .hat-hero-intro{position:absolute;left:calc(40 * var(--hu));top:20%;width:49%;z-index:30}
 .hat-red-stair-hero #studio h1{margin:0;color:#000;font:400 calc(60 * var(--hu))/1.45 Boldonse,sans-serif;letter-spacing:-.027em;text-transform:none}
@@ -6,32 +6,12 @@
 .hat-red-stair-hero #studio .hat-hero-actions{display:flex;gap:calc(12 * var(--hu));margin-top:calc(28 * var(--hu))}
 .hat-red-stair-hero #studio .hat-hero-actions a{display:block;flex:none;min-height:44px;padding:calc(14 * var(--hu)) calc(18 * var(--hu));border:1px solid #000;background:transparent;color:#000;font:400 calc(18 * var(--hu))/1.15 Geist,Arial,sans-serif;text-decoration:none;white-space:nowrap}
 .hat-red-stair-hero #studio .hat-hero-actions a:hover{background:#000;color:#ff0004}
-.hat-red-stair-hero #studio .hat-hero-invitation{margin:calc(22 * var(--hu)) 0 0;font:400 13px/1.5 Geist,Arial,sans-serif}
 .hat-red-stair-hero #studio .hat-stair-unit.studio-letter-art{position:absolute;inset:auto 0 0 auto;display:block;width:min(63%,calc((100svh - 110px)*1.460674));height:auto;min-height:0;aspect-ratio:1040/712;align-self:auto;overflow:visible;background:transparent;transform:none;border-radius:0;opacity:1;z-index:1}
 .hat-red-stair-hero #studio .hat-stair-canvas{position:absolute;inset:0;display:block;width:100%;height:100%;opacity:1}
 .hat-red-stair-hero #studio .hat-stair-unit video{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-/* Invisible areas on the stairs; the discipline name lives on its image card. */
-.hat-red-stair-hero #studio .hat-hero-words{position:absolute;inset:0;z-index:2;pointer-events:none;clip-path:polygon(23% 0,77% 0,81% 7%,81% 28%,92% 40%,92% 60%,100% 72%,100% 100%,0 100%,0 72%,8% 60%,8% 40%,19% 28%,19% 7%)}
-.hat-red-stair-hero #studio .hat-hero-word{position:absolute;left:calc(var(--x)*1%);top:calc(var(--y)*1%);width:calc(var(--w)*1%);height:calc(var(--h)*1%);min-width:44px;min-height:44px;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:transparent;box-shadow:none;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.hat-red-stair-hero #studio .hat-hotspot-label{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.hat-red-stair-hero #studio .hat-hero-word:focus-visible{outline:2px solid #fff;outline-offset:-8px;background:#ffffff0a}
 .hat-red-stair-hero #studio .hat-hero-actions a:focus-visible{outline:2px solid #000;outline-offset:5px}
-.hat-red-stair-hero #studio .hat-hero-preview{position:absolute;z-index:20;width:clamp(240px,21.5vw,320px);margin:0;padding:6px;background:#000;color:#ff0004;box-shadow:0 10px 28px #0003;transform:rotate(-7deg);transform-origin:0 100%;isolation:isolate;pointer-events:auto}
-.hat-red-stair-hero #studio .hat-hero-preview[hidden]{display:none!important}
-.hat-red-stair-hero #studio .hat-preview-media{display:block;position:relative;width:100%;padding:0;border:0;background:#000;cursor:zoom-in}
-.hat-red-stair-hero #studio .hat-preview-image{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
-.hat-red-stair-hero #studio .hat-preview-caption{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 10px 11px;color:#ff0004;font:400 clamp(18px,1.5vw,24px)/1.1 Geist,Arial,sans-serif}
-.hat-red-stair-hero #studio .hat-preview-enlarge{border:0;padding:0 4px;background:transparent;color:#ff0004;font:24px/1 Geist;cursor:zoom-in}
-.hat-red-stair-hero #studio .hat-preview-close{visibility:hidden;position:absolute;right:10px;top:10px;z-index:3;display:grid;place-items:center;width:32px;height:32px;padding:0;border:1px solid #ff000488;border-radius:50%;background:#000;color:#ff0004;font:24px/1 Geist;cursor:pointer}
-.hat-red-stair-hero #studio .hat-hero-preview[data-pinned] .hat-preview-close{visibility:visible}
 .hat-red-stair-hero #studio .hat-motion-start{display:inline-block;margin-top:12px;border:1px solid #000;background:transparent;padding:9px 13px;color:#000;font:14px Geist;cursor:pointer}
 .hat-red-stair-hero #studio .hat-motion-start[hidden]{display:none!important}
-.hat-red-stair-hero .hat-hero-lightbox{position:fixed;inset:50% auto auto 50%;transform:translate(-50%,-50%);margin:0;padding:14px;background:#000;color:#ff0004;border:1px solid #ff000455;max-width:92vw;max-height:94svh;width:max-content;overflow:auto}
-.hat-red-stair-hero .hat-hero-lightbox::backdrop{background:#000a;backdrop-filter:blur(5px)}
-.hat-red-stair-hero .hat-lightbox-image{display:block;max-width:84vw;max-height:78svh;width:auto;height:auto;object-fit:contain}
-.hat-red-stair-hero .hat-lightbox-caption{margin:14px 8px 4px;font:16px Geist}
-.hat-red-stair-hero .hat-lightbox-close{position:absolute;right:22px;top:22px;display:grid;place-items:center;width:38px;height:38px;border:1px solid #ff0004;border-radius:50%;background:#000;color:#ff0004;font:26px/1 Geist;cursor:pointer}
-.hat-red-stair-hero :is(.hat-preview-close,.hat-preview-media,.hat-preview-enlarge,.hat-lightbox-close):focus-visible{outline:2px solid #fff;outline-offset:3px}
 
 @media(max-width:1000px) and (min-width:701px){.hat-red-stair-hero #studio .hat-hero-actions a{font-size:14px;padding:12px}.hat-red-stair-hero #studio .hat-hero-subcopy{font-size:17px}}
 @media(max-width:700px){
@@ -41,15 +21,10 @@
 .hat-red-stair-hero #studio .hat-hero-subcopy{font-size:14px;line-height:1.45;margin-top:14px}
 .hat-red-stair-hero #studio .hat-hero-actions{margin-top:12px;gap:8px}
 .hat-red-stair-hero #studio .hat-hero-actions a{font-size:12px;padding:10px 12px;min-height:40px}
-.hat-red-stair-hero #studio .hat-hero-invitation{display:none}
 .hat-red-stair-hero #studio .hat-stair-unit.studio-letter-art{inset:auto 0 0 auto;width:min(100%,calc((100svh - 360px)*1.460674));height:auto;aspect-ratio:1040/712}
 
 
-.hat-red-stair-hero #studio .hat-hero-preview{width:min(70vw,280px);padding:5px}
-.hat-red-stair-hero #studio .hat-preview-image{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
-.hat-red-stair-hero #studio .hat-preview-caption{font-size:14px;padding:12px 8px 7px}
 }
-@media(prefers-reduced-motion:reduce){.hat-red-stair-hero #studio .hat-hero-word{transition:none}.hat-red-stair-hero #studio .hat-hero-preview{animation:none}}
 
 /* Each homepage fold covers the previous one after its content has scrolled into view. */
 .hat-red-stair-hero .home-fold-stack {

@@ -1,0 +1,453 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "trailingSlash": false,
+  "headers": [
+    {
+      "source": "/:path*",
+      "missing": [
+        {
+          "type": "host",
+          "value": "howaboutthat\\.in"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/api/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/seo/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www\\.howaboutthat\\.in"
+        }
+      ],
+      "destination": "https://howaboutthat.in/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/RedHeroFold.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/RedWork.html",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/studio.html",
+      "destination": "/studio",
+      "permanent": true
+    },
+    {
+      "source": "/share-a-brief.html",
+      "destination": "/share-a-brief",
+      "permanent": true
+    },
+    {
+      "source": "/red-cases/adani.html",
+      "destination": "/case-studies/adani",
+      "permanent": true
+    },
+    {
+      "source": "/red-cases/amp.html",
+      "destination": "/case-studies/amp",
+      "permanent": true
+    },
+    {
+      "source": "/red-cases/belcash.html",
+      "destination": "/case-studies/belcash",
+      "permanent": true
+    },
+    {
+      "source": "/red-cases/blinkx.html",
+      "destination": "/case-studies/blinkx",
+      "permanent": true
+    },
+    {
+      "source": "/red-cases/chaya-chyll.html",
+      "destination": "/case-studies/chaya-chyll",
+      "permanent": true
+    },
+    {
+      "source": "/red-cases/cherrypickers.html",
+      "destination": "/case-studies/cherrypickers",
+      "permanent": true
+    },
+    {
+      "source": "/red-cases/docveda.html",
+      "destination": "/case-studies/docveda",
+      "permanent": true
+    },
+    {
+      "source": "/red-cases/furrcrew.html",
+      "destination": "/case-studies/furrcrew",
+      "permanent": true
+    },
+    {
+      "source": "/red-cases/gfi.html",
+      "destination": "/case-studies/gfi",
+      "permanent": true
+    },
+    {
+      "source": "/red-cases/godrej-design-lab.html",
+      "destination": "/case-studies/godrej-design-lab",
+      "permanent": true
+    },
+    {
+      "source": "/red-cases/hdfc-securities.html",
+      "destination": "/case-studies/hdfc-securities",
+      "permanent": true
+    },
+    {
+      "source": "/red-cases/ici.html",
+      "destination": "/case-studies/ici",
+      "permanent": true
+    },
+    {
+      "source": "/red-cases/khoj.html",
+      "destination": "/case-studies/khoj",
+      "permanent": true
+    },
+    {
+      "source": "/red-cases/kula.html",
+      "destination": "/case-studies/kula",
+      "permanent": true
+    },
+    {
+      "source": "/red-cases/lakme-fashion-week.html",
+      "destination": "/case-studies/lakme-fashion-week",
+      "permanent": true
+    },
+    {
+      "source": "/red-cases/local-soda.html",
+      "destination": "/case-studies/local-soda",
+      "permanent": true
+    },
+    {
+      "source": "/red-cases/pl-capital.html",
+      "destination": "/case-studies/pl-capital",
+      "permanent": true
+    },
+    {
+      "source": "/red-cases/raiddr.html",
+      "destination": "/case-studies/raiddr",
+      "permanent": true
+    },
+    {
+      "source": "/red-cases/salwan.html",
+      "destination": "/case-studies/salwan",
+      "permanent": true
+    },
+    {
+      "source": "/red-cases/sandowitch.html",
+      "destination": "/case-studies/sandowitch",
+      "permanent": true
+    },
+    {
+      "source": "/red-cases/sharekhan.html",
+      "destination": "/case-studies/sharekhan",
+      "permanent": true
+    },
+    {
+      "source": "/red-cases/sloka.html",
+      "destination": "/case-studies/sloka",
+      "permanent": true
+    },
+    {
+      "source": "/red-cases/solvecube.html",
+      "destination": "/case-studies/solvecube",
+      "permanent": true
+    },
+    {
+      "source": "/red-cases/ubreathe.html",
+      "destination": "/case-studies/ubreathe",
+      "permanent": true
+    },
+    {
+      "source": "/red-cases/vista-auto.html",
+      "destination": "/case-studies/vista-auto",
+      "permanent": true
+    },
+    {
+      "source": "/red-cases/wanna-chaat.html",
+      "destination": "/case-studies/wanna-chaat",
+      "permanent": true
+    },
+    {
+      "source": "/fintech.html",
+      "destination": "/fintech",
+      "permanent": true
+    },
+    {
+      "source": "/impact.html",
+      "destination": "/our-impact",
+      "permanent": true
+    },
+    {
+      "source": "/privacy.html",
+      "destination": "/privacy",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/work.html",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/sandowitch.html",
+      "destination": "/case-studies/sandowitch",
+      "permanent": true
+    },
+    {
+      "source": "/about-us",
+      "destination": "/studio",
+      "permanent": true
+    },
+    {
+      "source": "/our-approach",
+      "destination": "/studio",
+      "permanent": true
+    },
+    {
+      "source": "/our-work.html",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/contact.html",
+      "destination": "/share-a-brief",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/GDL",
+      "destination": "/case-studies/godrej-design-lab",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/GFI",
+      "destination": "/case-studies/gfi",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/blinkx-wealth",
+      "destination": "/case-studies/blinkx",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/local",
+      "destination": "/case-studies/local-soda",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/pl",
+      "destination": "/case-studies/pl-capital",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/hdfc-invest",
+      "destination": "/case-studies/hdfc-securities",
+      "permanent": true
+    },
+    {
+      "source": "/services.html",
+      "destination": "/services",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/robots.txt",
+      "missing": [
+        {
+          "type": "host",
+          "value": "howaboutthat\\.in"
+        }
+      ],
+      "destination": "/seo/robots-preview.txt"
+    },
+    {
+      "source": "/sitemap.xml",
+      "missing": [
+        {
+          "type": "host",
+          "value": "howaboutthat\\.in"
+        }
+      ],
+      "destination": "/seo/sitemap-preview.xml"
+    },
+    {
+      "source": "/robots.txt",
+      "destination": "/seo/robots.txt"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/seo/sitemap.xml"
+    },
+    {
+      "source": "/",
+      "destination": "/RedHeroFold.html"
+    },
+    {
+      "source": "/work",
+      "destination": "/RedWork.html"
+    },
+    {
+      "source": "/studio",
+      "destination": "/studio.html"
+    },
+    {
+      "source": "/share-a-brief",
+      "destination": "/share-a-brief.html"
+    },
+    {
+      "source": "/case-studies/adani",
+      "destination": "/red-cases/adani.html"
+    },
+    {
+      "source": "/case-studies/amp",
+      "destination": "/red-cases/amp.html"
+    },
+    {
+      "source": "/case-studies/belcash",
+      "destination": "/red-cases/belcash.html"
+    },
+    {
+      "source": "/case-studies/blinkx",
+      "destination": "/red-cases/blinkx.html"
+    },
+    {
+      "source": "/case-studies/chaya-chyll",
+      "destination": "/red-cases/chaya-chyll.html"
+    },
+    {
+      "source": "/case-studies/cherrypickers",
+      "destination": "/red-cases/cherrypickers.html"
+    },
+    {
+      "source": "/case-studies/docveda",
+      "destination": "/red-cases/docveda.html"
+    },
+    {
+      "source": "/case-studies/furrcrew",
+      "destination": "/red-cases/furrcrew.html"
+    },
+    {
+      "source": "/case-studies/gfi",
+      "destination": "/red-cases/gfi.html"
+    },
+    {
+      "source": "/case-studies/godrej-design-lab",
+      "destination": "/red-cases/godrej-design-lab.html"
+    },
+    {
+      "source": "/case-studies/hdfc-securities",
+      "destination": "/red-cases/hdfc-securities.html"
+    },
+    {
+      "source": "/case-studies/ici",
+      "destination": "/red-cases/ici.html"
+    },
+    {
+      "source": "/case-studies/khoj",
+      "destination": "/red-cases/khoj.html"
+    },
+    {
+      "source": "/case-studies/kula",
+      "destination": "/red-cases/kula.html"
+    },
+    {
+      "source": "/case-studies/lakme-fashion-week",
+      "destination": "/red-cases/lakme-fashion-week.html"
+    },
+    {
+      "source": "/case-studies/local-soda",
+      "destination": "/red-cases/local-soda.html"
+    },
+    {
+      "source": "/case-studies/pl-capital",
+      "destination": "/red-cases/pl-capital.html"
+    },
+    {
+      "source": "/case-studies/raiddr",
+      "destination": "/red-cases/raiddr.html"
+    },
+    {
+      "source": "/case-studies/salwan",
+      "destination": "/red-cases/salwan.html"
+    },
+    {
+      "source": "/case-studies/sandowitch",
+      "destination": "/red-cases/sandowitch.html"
+    },
+    {
+      "source": "/case-studies/sharekhan",
+      "destination": "/red-cases/sharekhan.html"
+    },
+    {
+      "source": "/case-studies/sloka",
+      "destination": "/red-cases/sloka.html"
+    },
+    {
+      "source": "/case-studies/solvecube",
+      "destination": "/red-cases/solvecube.html"
+    },
+    {
+      "source": "/case-studies/ubreathe",
+      "destination": "/red-cases/ubreathe.html"
+    },
+    {
+      "source": "/case-studies/vista-auto",
+      "destination": "/red-cases/vista-auto.html"
+    },
+    {
+      "source": "/case-studies/wanna-chaat",
+      "destination": "/red-cases/wanna-chaat.html"
+    },
+    {
+      "source": "/fintech",
+      "destination": "/fintech.html"
+    },
+    {
+      "source": "/our-impact",
+      "destination": "/impact.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy.html"
+    },
+    {
+      "source": "/services",
+      "destination": "/services.html"
+    }
+  ]
+}

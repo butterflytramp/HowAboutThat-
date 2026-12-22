@@ -1,0 +1,30 @@
+.hat-analytics-consent {
+  position: fixed;
+  z-index: 11000;
+  left: 16px;
+  bottom: 16px;
+  max-width: min(460px, calc(100vw - 32px));
+  padding: 17px 19px;
+  background: #111;
+  color: #fff;
+  border: 1px solid #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 24px #0003;
+  font: 15px/1.45 Geist, Arial, sans-serif;
+  box-sizing: border-box;
+}
+.hat-analytics-consent[hidden] { display: none; }
+.hat-analytics-consent p { margin: 0 0 12px; }
+.hat-analytics-consent a { color: inherit; text-decoration: underline; }
+.hat-analytics-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+.hat-analytics-actions button {
+  background: transparent;
+  color: #fff;
+  border: 1px solid #fff;
+  border-radius: 4px;
+  padding: 9px 10px;
+  font: 600 13px/1.25 Geist, Arial, sans-serif;
+  cursor: pointer;
+}
+.hat-analytics-actions button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.hat-analytics-actions button[data-choice="granted"] { background: #fff; color: #111; }

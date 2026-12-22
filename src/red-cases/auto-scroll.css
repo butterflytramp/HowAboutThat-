@@ -1,0 +1,9 @@
+.case-auto-scroll { width: 100%; overflow: hidden; background: #f4f1eb; padding: clamp(24px, 5vw, 72px) 0; }
+.case-auto-scroll h2 { margin: 0 4vw 24px; font: 600 clamp(18px, 2vw, 28px)/1.2 sans-serif; }
+.case-auto-scroll-window { overflow-x: auto; scrollbar-width: thin; overscroll-behavior-inline: contain; }
+.case-auto-scroll-track { display: flex; align-items: center; gap: clamp(16px, 2vw, 32px); width: max-content; padding-inline: 4vw; }
+.case-auto-scroll-track img { display: block; width: auto; height: clamp(240px, 38vw, 520px); max-width: none; }
+.case-auto-scroll[data-format="screen"] .case-auto-scroll-track img { height: clamp(340px, 55vw, 700px); }
+.case-auto-scroll[data-format="square"] .case-auto-scroll-track img { height: clamp(240px, 36vw, 500px); }
+.case-auto-scroll-track figure { flex: none; margin: 0; }
+.case-auto-scroll-track [aria-hidden="true"] { pointer-events: none; }

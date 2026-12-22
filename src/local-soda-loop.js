@@ -37,7 +37,7 @@
       img.style.setProperty('--slide-fit', fit);
       img.style.setProperty('--slide-bg', bg);
       img.setAttribute('aria-hidden', 'true');
-      img.src = `assets/local-soda/${name}.webp`;
+      img.src = `/assets/local-soda/${name}.webp`;
       try { await img.decode(); return img; } catch { return null; }
     }));
     results.filter(Boolean).forEach(img => { frame.insertBefore(img, frame.querySelector('figcaption')); slides.push(img); });

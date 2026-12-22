@@ -31,7 +31,8 @@
     img.alt = project.imageAlt;
     img.src = new URL(design.banner, base).href;
   }
-  img.loading = 'eager';
+  img.loading = 'lazy';
+  img.decoding = 'async';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let frame = 0;
   let metrics = null;
