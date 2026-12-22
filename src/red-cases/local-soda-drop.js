@@ -9,8 +9,9 @@
   let queued = false;
   const update = () => {
     queued = false;
-    const start = source.getBoundingClientRect().top + scrollY - innerHeight * .55;
-    const end = target.getBoundingClientRect().top + scrollY - innerHeight * .35;
+    const sourceTop = source.getBoundingClientRect().top + scrollY;
+    const start = sourceTop - Math.max(0, (innerHeight - source.offsetHeight) / 2);
+    const end = target.getBoundingClientRect().top + scrollY;
     const progress = Math.max(0, Math.min(1, (scrollY - start) / Math.max(1, end - start)));
     const eased = progress * progress * (3 - 2 * progress);
     const destination = target.offsetTop - source.offsetTop + target.offsetHeight * .02;
