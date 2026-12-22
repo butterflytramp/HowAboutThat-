@@ -30,13 +30,26 @@
   height: min(34vw, 68svh);
 }
 .figma-gallery > .case-auto-scroll--gfi-digital { height: min(59.13vw, 100svh); background: #087e87; }
-.figma-gallery > .case-auto-scroll--gfi-communications { height: min(55.56vw, 100svh); background: #f4f1eb; }
+.figma-gallery > .case-auto-scroll--gfi-communications {
+  height: min(63.89vw, 100svh);
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  padding: clamp(32px, 5vw, 80px) 0;
+  background: #ffe500;
+}
+.case-auto-scroll--gfi-communications h2 {
+  margin: 0 4vw clamp(24px, 4vw, 64px);
+  color: #a6b42c;
+  font: 600 clamp(28px, 4vw, 64px)/1.1 Arial, sans-serif;
+  text-align: center;
+}
 .case-auto-scroll--gfi-digital .case-auto-scroll-track,
 .case-auto-scroll--gfi-communications .case-auto-scroll-track { padding-inline: 23vw; }
 .case-auto-scroll--gfi-digital .case-auto-scroll-track img { height: min(38vw, 576px, 72svh); }
-.case-auto-scroll--gfi-communications .case-auto-scroll-track img { height: min(47vw, 82svh); }
+.case-auto-scroll--gfi-communications .case-auto-scroll-track img { height: min(34vw, 475px, 68svh); }
 .case-study[data-natural-artwork] .figma-gallery .case-auto-scroll--gfi-digital .case-auto-scroll-track img { height: min(38vw, 576px, 72svh); }
-.case-study[data-natural-artwork] .figma-gallery .case-auto-scroll--gfi-communications .case-auto-scroll-track img { height: min(47vw, 82svh); }
+.case-study[data-natural-artwork] .figma-gallery .case-auto-scroll--gfi-communications .case-auto-scroll-track img { height: min(34vw, 475px, 68svh); }
 
 .solve-phone-art { position: relative; }
 .solve-phone-art .phone-caption-correction {
