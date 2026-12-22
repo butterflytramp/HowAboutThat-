@@ -33,9 +33,9 @@
 .figma-gallery > .case-auto-scroll--gfi-communications { height: min(55.56vw, 100svh); background: #f4f1eb; }
 .case-auto-scroll--gfi-digital .case-auto-scroll-track,
 .case-auto-scroll--gfi-communications .case-auto-scroll-track { padding-inline: 23vw; }
-.case-auto-scroll--gfi-digital .case-auto-scroll-track img,
+.case-auto-scroll--gfi-digital .case-auto-scroll-track img { height: min(38vw, 576px, 72svh); }
 .case-auto-scroll--gfi-communications .case-auto-scroll-track img { height: min(47vw, 82svh); }
-.case-study[data-natural-artwork] .figma-gallery .case-auto-scroll--gfi-digital .case-auto-scroll-track img,
+.case-study[data-natural-artwork] .figma-gallery .case-auto-scroll--gfi-digital .case-auto-scroll-track img { height: min(38vw, 576px, 72svh); }
 .case-study[data-natural-artwork] .figma-gallery .case-auto-scroll--gfi-communications .case-auto-scroll-track img { height: min(47vw, 82svh); }
 
 .solve-phone-art { position: relative; }
