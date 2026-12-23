@@ -137,7 +137,7 @@ function letter(p){
 
 // Coordinates are expressed relative to the available wall and floor.
 const wide = [[32,18],[88,48],[54,19],[63,51],[14,80],[79,18],[12,42],[38,81],[37,50],[87,80],[63,80]];
-const portrait = [[27,20],[83,40],[50,41],[74,18],[16,43],[82,63],[16,63],[50,85],[16,85],[84,85],[50,63]];
+const portrait = [[27,0],[83,1],[50,1],[74,0],[17,1],[83,2],[17,2],[50,3],[17,3],[83,3],[50,2]];
 let slots = projects.map((_,i)=>i), current=-1, indexed=false, fromList=false;
 let drag=null, highest=2;
 const moved = new Map();
@@ -201,9 +201,10 @@ function layout(){
   const base=room.getBoundingClientRect().top+scrollY+document.querySelector('footer').offsetHeight;
   room.style.height=active?ch+(w<=540?26:44)+'px':extra?'calc(100svh - '+base+'px + '+extra*178+'px)':'';
   const h=room.clientHeight,viewH=h-(active?0:extra*178);
-  const slim=w/viewH<1.05;
+  const slim=w<=680 || w/viewH<1.05;
   const points=slim?portrait:wide;
-  const size=slim ? Math.min(w*.246,viewH*.175):Math.min(w*.146,viewH*.276);
+  const titleSpace=64, rowHeight=(viewH-titleSpace)/4;
+  const size=slim ? Math.min(w*.225,rowHeight*.67):Math.min(w*.146,viewH*.276);
   const gutter=active?(w-active.card.offsetWidth)/2:0;
   let side=0;
   pieces.forEach(({piece,front},i)=>{
@@ -215,7 +216,8 @@ function layout(){
       left=(.5+(slot-capacity)%n)/n*100;
       top=(viewH+89+178*Math.floor((slot-capacity)/n))/h*100;
       s=Math.min(142,w/n*.72)*p.size;
-    }else top*=viewH/h;
+    }else if(slim) top=(titleSpace+(top+.5)*rowHeight)/h*100;
+    else top*=viewH/h;
     if(moved.has(i)) [left,top]=moved.get(i);
     let x=left*w/100,y=top*h/100;
     if(active){
