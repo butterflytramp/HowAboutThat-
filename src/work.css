@@ -94,3 +94,8 @@
     white-space: nowrap;
   }
 }
+
+/* Keep the footer navigation grouped alongside its existing call to action. */
+.work-footer__links{display:flex;align-items:center;gap:clamp(16px,2.2vw,36px);flex-wrap:wrap}
+.work-footer__links a{font-size:18px;white-space:nowrap;text-decoration:none}
+@media(max-width:767px){.work-footer__links{margin-top:20px}.work-footer__links a{font-size:16px}}
