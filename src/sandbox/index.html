@@ -10,16 +10,16 @@
   <meta name="description" content="Open the studio’s sticker collection. Films, experiments, campaigns and murals by Studio How About That! and friends.">
   <link rel="icon" href="assets/sticker-roach.webp">
   <link rel="preload" as="font" href="assets/boldonse.ttf" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="sandbox.css">
   <link rel="stylesheet" href="/menu-panel.css">
+  <link rel="stylesheet" href="/sticky-header.css">
+  <link rel="stylesheet" href="sandbox.css">
   <script src="/site-menu.js" defer></script>
   <script type="module" src="sandbox.js"></script>
 </head>
 <body>
-  <header>
+  <header class="site-header">
     <a class="brand" href="/" aria-label="How About That! home">HAT!</a>
-    <button class="menu-toggle" aria-label="Open menu" aria-controls="site-menu" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 40 40" width="40" height="40" fill="currentColor" aria-hidden="true"><circle cx="8" cy="8" r="8"/><circle cx="32" cy="8" r="8"/><circle cx="8" cy="32" r="8"/><circle cx="32" cy="32" r="8"/></svg></button>
-    <a class="brief" href="/share-a-brief">Share a brief</a>
+    <div class="header-right"><a class="header-brief" href="/share-a-brief"><span>Share A Brief</span><span class="brief-arrow" aria-hidden="true">↗</span></a><button class="menu-toggle" aria-label="Open menu" aria-controls="site-menu" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 40 40" width="40" height="40" fill="currentColor" aria-hidden="true"><circle cx="8" cy="8" r="8"/><circle cx="32" cy="8" r="8"/><circle cx="8" cy="32" r="8"/><circle cx="32" cy="32" r="8"/></svg></button></div>
     <dialog id="site-menu" aria-label="Site menu">
   <div class="menu-topbar"><button class="menu-close" type="button" aria-label="Close menu"><span>Close</span><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M7 7L25 25M25 7L7 25" stroke="currentColor" stroke-width="2.5"/></svg></button></div>
   <nav class="menu-links" aria-label="Main navigation">
