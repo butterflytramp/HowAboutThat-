@@ -99,3 +99,23 @@
   object-fit: cover;
   object-position: center;
 }
+
+/* Wanna Chaat's one-pixel edge samples become visible bands on wide screens.
+   Paint each complete artboard instead of stretching its outermost pixels. */
+.case-study[data-project="wanna-chaat"] .figma-gallery > figure {
+  display: block;
+  background: #e6cd96;
+}
+.case-study[data-project="wanna-chaat"] .figma-gallery > figure .plate-content {
+  width: 100%;
+  aspect-ratio: auto;
+}
+.case-study[data-project="wanna-chaat"] .figma-gallery > figure .plate-art {
+  width: 100%;
+  height: auto;
+  max-height: none;
+}
+.case-study[data-project="wanna-chaat"] .figma-gallery > figure[data-figma-node="2:8483"] .plate-content {
+  max-width: 1512px;
+  margin-inline: auto;
+}
