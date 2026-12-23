@@ -11,7 +11,7 @@ button{padding:0;border:0;background:none;display:inline-flex;gap:9px;align-item
 [hidden]{display:none!important}
 header,footer{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding-inline:var(--gutter);z-index:10;background:#fff}
 header{border-bottom:1px solid #171717}
-.brand{justify-self:start;font:400 26px/1.25 Boldonse,sans-serif;letter-spacing:-.085em}
+.brand{justify-self:start;display:block;flex:0 0 auto;width:132px;height:min(65px,calc(var(--head) - 4px));font-size:0;letter-spacing:0;background:transparent url('/assets/hat-logo-transparent.png') center/contain no-repeat;text-decoration:none}
 .brief{justify-self:end;border-radius:100px;padding:10px 18px;font-size:14px;letter-spacing:-.025em;border:1px solid var(--ink);transition:background .2s,color .2s}
 footer{font-size:14px;letter-spacing:-.02em;border-top:1px solid var(--ink)}
 footer button{min-height:42px;letter-spacing:inherit}
@@ -135,7 +135,7 @@ h2{font:600 clamp(36px,5.9vh,52px)/1.035 Geist,sans-serif;letter-spacing:-.063em
 }
 @media(max-width:680px){
  :root{--head:62px;--foot:54px;--gutter:17px;--grid:38px}
- .brand{font-size:21px}
+ .brand{width:98px;height:49px}
  .brief{font-size:12px;padding:8px 11px}
  h1{font-size:clamp(22px,5.6vw,30px);top:20px}
  #room{min-height:max(490px,100svh - var(--head) - var(--foot))}
@@ -149,6 +149,7 @@ h2{font:600 clamp(36px,5.9vh,52px)/1.035 Geist,sans-serif;letter-spacing:-.063em
  .row img{width:40px}
  #index{margin:86px auto 25px}
 }
+@media(max-width:480px){.brand{width:90px;height:45px}}
 @media(max-width:540px){
  .paper{padding:18px 23px 22px 31px}
  .kind{font-size:9px;left:9px;top:23px}
