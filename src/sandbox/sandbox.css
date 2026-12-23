@@ -13,13 +13,6 @@ header,footer{position:relative;display:grid;grid-template-columns:1fr auto 1fr;
 header{border-bottom:1px solid #171717}
 .brand{justify-self:start;font:400 26px/1.25 Boldonse,sans-serif;letter-spacing:-.085em}
 .brief{justify-self:end;border-radius:100px;padding:10px 18px;font-size:14px;letter-spacing:-.025em;border:1px solid var(--ink);transition:background .2s,color .2s}
-#menu{width:48px;height:48px}
-.dots{display:grid;grid-template-columns:repeat(2,10px);gap:5px;transition:transform .45s var(--ease)}
-.dots i{width:10px;height:10px;background:currentColor;border-radius:50%}
-#menu[aria-expanded=true] .dots{transform:rotate(45deg)}
-#nav{position:absolute;z-index:12;top:calc(100% + 1px);left:50%;transform:translateX(-50%);display:flex;flex-flow:column;background:#fff;box-shadow:0 12px 32px #17171720;border:1px solid #181818;border-top:0;width:min(290px,90vw);padding:12px 22px}
-#nav a{font-size:24px;letter-spacing:-.04em;padding:12px 0}
-#nav a+a{border-top:1px solid #ccc}
 footer{font-size:14px;letter-spacing:-.02em;border-top:1px solid var(--ink)}
 footer button{min-height:42px;letter-spacing:inherit}
 #switcher{justify-self:start}
@@ -107,8 +100,7 @@ h2{font:600 clamp(36px,5.9vh,52px)/1.035 Geist,sans-serif;letter-spacing:-.063em
 @media(hover:hover){
  .brief:hover,.row:hover{background:#090909;color:white;border-color:black}
  .row:hover img{transform:scale(1.15) rotate(7deg)}
- #menu:not([aria-expanded=true]):hover .dots{transform:rotate(90deg)}
- footer button:hover,#nav a:hover,.cta:hover,.turn:hover{text-decoration:underline;text-underline-offset:4px}
+ footer button:hover,.cta:hover,.turn:hover{text-decoration:underline;text-underline-offset:4px}
  .gallery button:hover{opacity:.82}
  .piece:not(.selected,.retiring,.moving):hover{z-index:4}
  .piece:not(.selected,.moving,.retiring) .front:hover img{transform:scale(1.09) rotate(calc(-1 * var(--angle)));filter:drop-shadow(0 10px 6px #27171032)}
@@ -145,8 +137,6 @@ h2{font:600 clamp(36px,5.9vh,52px)/1.035 Geist,sans-serif;letter-spacing:-.063em
  :root{--head:62px;--foot:54px;--gutter:17px;--grid:38px}
  .brand{font-size:21px}
  .brief{font-size:12px;padding:8px 11px}
- .dots{grid-template-columns:repeat(2,8px);gap:4px}
- .dots i{height:8px;width:8px}
  h1{font-size:clamp(22px,5.6vw,30px);top:20px}
  #room{min-height:max(490px,100svh - var(--head) - var(--foot))}
  footer{font-size:13px;grid-template-columns:auto 1fr auto}
@@ -208,3 +198,7 @@ h2{font:600 clamp(36px,5.9vh,52px)/1.035 Geist,sans-serif;letter-spacing:-.063em
   #room:not(.open) h1{font-size:min(5.6vw,26px)}
   .front::after{display:none}
 }
+
+/* The Sandbox uses the same navigation dialog and four-dot SVG as the other pages. */
+header > .menu-toggle{justify-self:center;width:48px;height:48px;flex-shrink:0}
+header > .menu-toggle svg{width:clamp(24px,2.35vw,40px);height:auto;display:block}

@@ -11,20 +11,30 @@
   <link rel="icon" href="assets/sticker-roach.webp">
   <link rel="preload" as="font" href="assets/boldonse.ttf" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="sandbox.css">
+  <link rel="stylesheet" href="/menu-panel.css">
+  <script src="/site-menu.js" defer></script>
   <script type="module" src="sandbox.js"></script>
 </head>
 <body>
   <header>
     <a class="brand" href="/" aria-label="How About That! home">HAT!</a>
-    <button id="menu" aria-label="Open menu" aria-controls="nav" aria-expanded="false"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+    <button class="menu-toggle" aria-label="Open menu" aria-controls="site-menu" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 40 40" width="40" height="40" fill="currentColor" aria-hidden="true"><circle cx="8" cy="8" r="8"/><circle cx="32" cy="8" r="8"/><circle cx="8" cy="32" r="8"/><circle cx="32" cy="32" r="8"/></svg></button>
     <a class="brief" href="/share-a-brief">Share a brief</a>
-    <nav id="nav" hidden>
-      <a href="/">Home</a>
-      <a href="/work">Work</a>
-      <a href="/#open-studio">Studio</a>
-      <a href="/sandbox" aria-current="page">Sandbox</a>
-      <a href="https://www.instagram.com/studiohowaboutthat/" rel="noopener" target="_blank">Instagram</a>
-    </nav>
+    <dialog id="site-menu" aria-label="Site menu">
+  <div class="menu-topbar"><button class="menu-close" type="button" aria-label="Close menu"><span>Close</span><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M7 7L25 25M25 7L7 25" stroke="currentColor" stroke-width="2.5"/></svg></button></div>
+  <nav class="menu-links" aria-label="Main navigation">
+    <a href="/studio"><span class="menu-label">Studio</span></a>
+    <a href="/work"><span class="menu-label">Work</span></a>
+    <a href="/#services"><span class="menu-label">Services</span></a>
+    <a href="/sandbox" aria-current="page"><span class="menu-label">Sandbox</span></a>
+    <a href="/share-a-brief"><span class="menu-label">Share a brief</span></a>
+  </nav>
+  <div class="menu-footer">
+    <a href="https://www.instagram.com/studiohowaboutthat/" target="_blank" rel="noopener noreferrer">Instagram</a>
+    <span class="menu-footer-label">YouTube</span>
+    <a class="menu-email" href="mailto:hello@howaboutthat.in">hello@howaboutthat.in</a>
+  </div>
+</dialog>
   </header>
   <main id="room">
     <div class="floor" aria-hidden="true"></div>

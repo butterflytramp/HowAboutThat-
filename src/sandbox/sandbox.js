@@ -345,31 +345,23 @@ $('#shuffle').onclick=()=>{
   reset();
   $('#reset').hidden=false;
 };
-function nav(open){
-  $('#nav').hidden=!open;
-  $('#menu').setAttribute('aria-expanded',String(open));
-  $('#menu').setAttribute('aria-label',open?'Close menu':'Open menu');
-}
-$('#menu').onclick=()=>nav($('#nav').hidden);
 // Dismiss the open letter on a click elsewhere. Capture before any
 // background sticker can open a different card on the same click.
 document.addEventListener('click',e=>{
   if(current<0||pieces[current].card.contains(e.target))return;
   // Explicit header and footer controls keep their navigation behavior.
-  if(e.target.closest('header a,header button,footer button'))return;
+  if(e.target.closest('header a,header button,footer button,#site-menu'))return;
   e.preventDefault();
   e.stopPropagation();
   closeCard(true);
 },true);
-document.addEventListener('click',e=>{if(!e.target.closest('#menu,#nav'))nav(false)});
-document.addEventListener('focusin',e=>{if(!e.target.closest('#menu,#nav'))nav(false)});
 document.addEventListener('keydown',e=>{
+  if($('#site-menu').open)return;
   if(e.key==='Escape'){
-    if(!$('#nav').hidden){nav(false);$('#menu').focus()}
-    else if(current>=0)closeCard(true);
+    if(current>=0)closeCard(true);
     else if(indexed){setList(false);toggle.focus()}
   }
-  if(e.target.matches('video')||current<0||e.metaKey||e.ctrlKey||e.altKey||!$('#nav').hidden)return;
+  if(e.target.matches('video')||current<0||e.metaKey||e.ctrlKey||e.altKey)return;
   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
     const dir=e.key==='ArrowRight'?1:-1;
     const g=e.target.closest('.preview')?.querySelector('.gallery');
