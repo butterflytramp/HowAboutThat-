@@ -448,6 +448,10 @@
     {
       "source": "/services",
       "destination": "/services.html"
+    },
+    {
+      "source": "/sandbox",
+      "destination": "/sandbox/index.html"
     }
   ]
 }
