@@ -12,13 +12,14 @@
   <link rel="preload" as="font" href="assets/boldonse.ttf" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="/menu-panel.css">
   <link rel="stylesheet" href="/sticky-header.css">
-  <link rel="stylesheet" href="sandbox.css?v=sandbox-logo-clearance-3">
+  <link rel="stylesheet" href="sandbox.css?v=sandbox-header-capsule-4">
+  <link rel="stylesheet" href="/red-header-capsule.css">
   <script src="/site-menu.js" defer></script>
   <script type="module" src="sandbox.js?v=sandbox-logo-clearance-3"></script>
-  <script src="sandbox-grid-o.js?v=1" defer></script>
+  <script src="sandbox-grid-o.js?v=2" defer></script>
 </head>
 <body>
-  <header class="site-header">
+  <header class="site-header is-slim" data-scroll-menu>
     <a class="brand" href="/" aria-label="How About That! home">HAT!</a>
     <div class="header-right"><a class="header-brief" href="/share-a-brief"><span>Share A Brief</span><span class="brief-arrow" aria-hidden="true">↗</span></a><button class="menu-toggle" aria-label="Open menu" aria-controls="site-menu" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 40 40" width="40" height="40" fill="currentColor" aria-hidden="true"><circle cx="8" cy="8" r="8"/><circle cx="32" cy="8" r="8"/><circle cx="8" cy="32" r="8"/><circle cx="32" cy="32" r="8"/></svg></button></div>
     <dialog id="site-menu" aria-label="Site menu">
@@ -40,7 +41,6 @@
   <main id="room">
     <div class="floor" aria-hidden="true"></div>
     <div class="sandbox-grid-o" aria-hidden="true" hidden></div>
-    <button class="sandbox-grid-pause" type="button" aria-label="Pause background animation" title="Pause background animation" hidden></button>
     <h1 class="sandbox-identity"><img src="assets/sandbox-identity.webp" alt="Sandbox" width="740" height="740"></h1>
     <div id="stickers" role="group" aria-label="Experiment stickers"></div>
     <section id="index" aria-label="Experiment index" hidden></section>

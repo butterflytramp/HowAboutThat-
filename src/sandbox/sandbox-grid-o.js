@@ -2,26 +2,19 @@
   const room = document.getElementById('room');
   if (!room) return;
   const marker = room.querySelector('.sandbox-grid-o');
-  const control = room.querySelector('.sandbox-grid-pause');
   const floor = room.querySelector('.floor');
   const title = room.querySelector('.sandbox-identity');
   const index = room.querySelector('#index');
-  if (!marker || !control || !floor || !title || !index) return;
+  if (!marker || !floor || !title || !index) return;
 
   // Two slow jumps, four fast jumps. The same cadence repeats throughout.
   const beats = [900, 900, 230, 230, 230, 230];
   const route = [[1,1],[5,1],[3,3],[6,0],[2,2],[7,4],[1,3],[6,2],[2,0],[4,4],[0,2],[6,3]];
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let paused = reduced.matches, step = 0, phase = 0, timer = 0;
+  let step = 0, phase = 0, timer = 0;
   let cells = [], current = null, metrics = null;
 
   function active() { return !room.classList.contains('open') && index.hidden; }
-  function syncControl() {
-    const label = paused ? 'Play background animation' : 'Pause background animation';
-    control.dataset.paused = String(paused);
-    control.setAttribute('aria-label', label);
-    control.title = label;
-  }
   function blocked(rect, x, y, size) {
     return rect && x < rect.right + 6 && x + size > rect.left - 6 &&
       y < rect.bottom + 6 && y + size > rect.top - 6;
@@ -35,9 +28,9 @@
     // Resolve its actual computed pixel grid; this also handles the mobile grid.
     const size = parseFloat(getComputedStyle(room).backgroundSize);
     const w = room.clientWidth;
-    const header = document.querySelector('header.site-header');
     const footer = document.querySelector('footer');
-    const viewportRoom = window.innerHeight - (header?.offsetHeight || 0) - (footer?.offsetHeight || 0);
+    const roomTop = room.getBoundingClientRect().top + window.scrollY;
+    const viewportRoom = window.innerHeight - roomTop - (footer?.offsetHeight || 0);
     const wall = Math.min(room.clientHeight, floor.offsetTop, Math.max(size, viewportRoom));
     if (!Number.isFinite(size) || size <= 0 || w < size) { cells = []; return; }
     const startX = ((w - size) / 2 % size + size) % size;
@@ -45,13 +38,12 @@
     const rows = Math.floor((wall + .001) / size);
     const rect = room.getBoundingClientRect();
     const logoRect = localBounds(title, rect);
-    const pauseRect = localBounds(control, rect);
     metrics = { size, cols, rows };
     cells = [];
     for (let row=0; row<rows; row++) {
       for (let col=0; col<cols; col++) {
         const x=startX+col*size, y=row*size;
-        if (!blocked(logoRect,x,y,size) && !blocked(pauseRect,x,y,size))
+        if (!blocked(logoRect,x,y,size))
           cells.push({ x, y, col, row, key:col+':'+row });
       }
     }
@@ -74,10 +66,10 @@
   }
   function stop() { clearTimeout(timer); timer=0; }
   function schedule() {
-    if (timer || paused || document.hidden || !active() || cells.length<2) return;
+    if (timer || reduced.matches || document.hidden || !active() || cells.length<2) return;
     timer=window.setTimeout(()=>{
       timer=0;
-      if (paused || document.hidden || !active()) return;
+      if (reduced.matches || document.hidden || !active()) return;
       step=(step+1)%route.length;
       phase=(phase+1)%beats.length;
       place(true);
@@ -86,27 +78,19 @@
   }
   function refresh() {
     if (!active()) {
-      stop(); marker.hidden=control.hidden=true; return;
+      stop(); marker.hidden=true; return;
     }
-    control.hidden=false;
     geometry();
     if (cells.length) {
       place();
-      syncControl();
       schedule();
     } else {
-      marker.hidden=control.hidden=true;
+      marker.hidden=true;
       stop();
     }
   }
-  control.addEventListener('click',()=>{
-    paused=!paused;
-    syncControl();
-    if (paused) stop(); else schedule();
-  });
   reduced.addEventListener('change',event=>{
-    paused=event.matches; syncControl();
-    if (paused) stop(); else schedule();
+    if (event.matches) stop(); else refresh();
   });
   document.addEventListener('visibilitychange',()=>{
     if (document.hidden) stop(); else refresh();

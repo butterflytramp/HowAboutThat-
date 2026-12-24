@@ -279,16 +279,8 @@ h2{font:600 clamp(36px,5.9vh,52px)/1.035 Geist,sans-serif;letter-spacing:-.063em
   clip-path:polygon(evenodd,0 0,86% 0,100% 11%,100% 100%,12% 100%,0 86%,0 0,6% 6%,6% 86%,86% 86%,86% 6%,6% 6%);
   transition:none; will-change:transform;
 }
-.sandbox-grid-pause{
-  position:absolute; z-index:9; top:12px; right:var(--gutter);
-  width:44px; height:44px; color:#090909; opacity:.62;
-}
-.sandbox-grid-pause:hover,.sandbox-grid-pause:focus-visible{opacity:1;}
-.sandbox-grid-pause::before{content:"";display:block;width:9px;height:12px;border:solid currentColor;border-width:0 3px;box-sizing:border-box;}
-.sandbox-grid-pause[data-paused="true"]::before{width:0;height:0;border-width:6px 0 6px 9px;border-color:transparent transparent transparent currentColor;}
-#room.open .sandbox-grid-o,#room.open .sandbox-grid-pause,
-#room:has(#index:not([hidden])) .sandbox-grid-o,#room:has(#index:not([hidden])) .sandbox-grid-pause{display:none!important;}
-
+#room.open .sandbox-grid-o,
+#room:has(#index:not([hidden])) .sandbox-grid-o{display:none!important;}
 
 /* The left four visible grid columns are reserved for the identity.
    The positional bounds handle drag and layout; this also shields the strip
@@ -296,3 +288,8 @@ h2{font:600 clamp(36px,5.9vh,52px)/1.035 Geist,sans-serif;letter-spacing:-.063em
 #room:not(.open) #stickers{clip-path:inset(0 0 0 var(--sticker-clearance,0px))}
 #room.open .piece.logo-zone-hidden{opacity:0;pointer-events:none}
 #room.open .piece.logo-zone-hidden .front{pointer-events:none}
+
+/* Always use the existing red-site compact black navigation capsule here.
+   Leave space for the floating capsule rather than a full-width header band. */
+:root{--head:76px}
+.site-header.is-slim{align-self:start}
