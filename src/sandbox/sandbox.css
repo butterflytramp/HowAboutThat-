@@ -288,3 +288,11 @@ h2{font:600 clamp(36px,5.9vh,52px)/1.035 Geist,sans-serif;letter-spacing:-.063em
 .sandbox-grid-pause[data-paused="true"]::before{width:0;height:0;border-width:6px 0 6px 9px;border-color:transparent transparent transparent currentColor;}
 #room.open .sandbox-grid-o,#room.open .sandbox-grid-pause,
 #room:has(#index:not([hidden])) .sandbox-grid-o,#room:has(#index:not([hidden])) .sandbox-grid-pause{display:none!important;}
+
+
+/* The left four visible grid columns are reserved for the identity.
+   The positional bounds handle drag and layout; this also shields the strip
+   during animated shuffles, resizing and returning from a letter. */
+#room:not(.open) #stickers{clip-path:inset(0 0 0 var(--sticker-clearance,0px))}
+#room.open .piece.logo-zone-hidden{opacity:0;pointer-events:none}
+#room.open .piece.logo-zone-hidden .front{pointer-events:none}

@@ -135,9 +135,26 @@ function letter(p){
   return card;
 }
 
-// Coordinates are expressed relative to the available wall and floor.
-const wide = [[32,18],[88,48],[54,19],[63,51],[14,80],[79,18],[12,42],[38,81],[37,50],[87,80],[63,80]];
-const portrait = [[27,0],[83,1],[50,1],[74,0],[17,1],[83,2],[17,2],[50,3],[17,3],[83,3],[50,2]];
+// The first four visible vertical grid columns belong to the Sandbox identity.
+// Count the partial cell at the left edge; the grid is centered, not left-aligned.
+function logoClearance(w){
+  const grid=parseFloat(getComputedStyle(room).backgroundSize);
+  if(!Number.isFinite(grid)||grid<=0)return 0;
+  const first=((w-grid)/2%grid+grid)%grid;
+  const edge=first<.01||grid-first<.01?4*grid:first+3*grid;
+  return Math.min(w,edge);
+}
+// Allow for the rotated square, bobbing, the enlarged drag/hover state and its shadow.
+function stickerPad(s,a){
+  const r=a*Math.PI/180;
+  return Math.max(.545,(Math.abs(Math.cos(r))+Math.abs(Math.sin(r)))/2+.025)*s+8;
+}
+function stickerBounds(w,h,clear,s,a){
+  const pad=stickerPad(s,a);
+  return {minX:clear+pad,maxX:Math.max(clear+pad,w-pad),minY:pad,maxY:Math.max(pad,h-pad)};
+}
+// Coordinates are percentages of the usable wall and floor, to the right of the reserved strip.
+const wide = [[16,18],[87.5,48],[49,19],[63,51],[12.5,80],[81.5,18],[12.5,47],[37.5,81],[37.5,50],[87.5,80],[62.5,80]];
 let slots = projects.map((_,i)=>i), current=-1, indexed=false, fromList=false;
 let drag=null, highest=2;
 const moved = new Map();
@@ -172,9 +189,10 @@ const pieces = projects.map((p,i)=>{
     drag.active=true;
     piece.classList.add('moving');
     front.dataset.dragged='yes';
-    const w=room.clientWidth,h=room.clientHeight,pad=front.offsetWidth*.49;
-    const x=clamp(drag.left+dx,pad,w-pad),y=clamp(drag.top+dy,pad,h-pad);
-    moved.set(i,[x/w*100,y/h*100]);
+    const w=room.clientWidth,h=room.clientHeight,clear=logoClearance(w);
+    const {minX,maxX,minY,maxY}=stickerBounds(w,h,clear,front.offsetWidth,p.turn);
+    const x=clamp(drag.left+dx,minX,maxX),y=clamp(drag.top+dy,minY,maxY);
+    moved.set(i,[(x-clear)/(w-clear)*100,y/h*100]);
     piece.style.left=x+'px';
     piece.style.top=y+'px';
   };
@@ -192,34 +210,41 @@ const pieces = projects.map((p,i)=>{
 function layout(){
   if(indexed)return;
   const w=room.clientWidth,small=w<=950;
+  const clear=logoClearance(w), usable=Math.max(1,w-clear);
+  room.style.setProperty('--sticker-clearance',clear+'px');
   const active=pieces[current];
   room.classList.toggle('narrow',!!active && w<1100);
   const ch=active?.card?.offsetHeight||0;
   // The paper sets the scene height on short screens. It is never internally scrolled.
   const capacity=wide.length;
-  const extra=projects.length>capacity?Math.ceil((projects.length-capacity)/(w<650?3:5)):0;
+  const extra=projects.length>capacity?Math.ceil((projects.length-capacity)/(usable<420?2:4)):0;
   const base=room.getBoundingClientRect().top+scrollY+document.querySelector('footer').offsetHeight;
   room.style.height=active?ch+(w<=540?26:44)+'px':extra?'calc(100svh - '+base+'px + '+extra*178+'px)':'';
   const h=room.clientHeight,viewH=h-(active?0:extra*178);
-  const slim=w<=680 || w/viewH<1.05;
-  const points=slim?portrait:wide;
-  const titleSpace=w<=680?91:108, rowHeight=(viewH-titleSpace)/4;
-  const size=slim ? Math.min(w*.225,rowHeight*.67):Math.min(w*.146,viewH*.276);
+  const slim=usable<680 || usable/viewH<1.02;
+  const cols=usable>=420?3:2;
+  const rows=Math.ceil(Math.min(projects.length,capacity)/cols);
+  const rowHeight=viewH/Math.max(1,rows);
+  const size=slim ? Math.min(w*.225,usable/cols*.67,rowHeight*.68):Math.min(w*.146,usable/4*.75,viewH*.23);
   const gutter=active?(w-active.card.offsetWidth)/2:0;
   let side=0;
   pieces.forEach(({piece,front},i)=>{
     const p=projects[i],slot=slots[i];
-    let [left,top]=points[slot]||[50,50];
+    let [left,top]=wide[slot]||[50,50];
     let s=size*p.size, a=p.turn;
     if(slot>=capacity){
-      const n=w<650?3:5;
+      const n=usable<420?2:4;
       left=(.5+(slot-capacity)%n)/n*100;
       top=(viewH+89+178*Math.floor((slot-capacity)/n))/h*100;
-      s=Math.min(142,w/n*.72)*p.size;
-    }else if(slim) top=(titleSpace+(top+.5)*rowHeight)/h*100;
-    else top*=viewH/h;
+      s=Math.min(142,usable/n*.72)*p.size;
+    }else if(slim){
+      const row=Math.floor(slot/cols);
+      const inRow=Math.min(cols,capacity-row*cols,projects.length-row*cols);
+      left=(.5+slot%cols)/inRow*100;
+      top=(row+.5)*rowHeight/h*100;
+    }else top*=viewH/h;
     if(moved.has(i)) [left,top]=moved.get(i);
-    let x=left*w/100,y=top*h/100;
+    let x=clear+left*usable/100,y=top*h/100,occluded=false;
     if(active){
       if(i===current){x=w/2;y=h/2;a=0}
       else{
@@ -232,16 +257,32 @@ function layout(){
         const shift=small?0:gutter*(row%2 ? .36 : .61);
         x=right?w-shift:shift;
         y=pad+(row+.5)*step;
+        // When the logo remains visible beside a letter, keep the side stickers
+        // in the free space between the reserved strip and the letter.
+        if(!right&&w>=1100){
+          const gap=gutter-clear;
+          const fit=(gap-16)/(2*(stickerPad(1,a)-8));
+          if(fit<44)occluded=true;
+          else{s=Math.min(s,fit);x=clear+gap/2;}
+        }
         side++;
       }
+    }else{
+      // Shrink only at exceptionally narrow viewports, then clamp the full
+      // transformed sticker footprint rather than just its center.
+      const factor=stickerPad(1,a)-8;
+      s=Math.max(1,Math.min(s,(usable-16)/(2*factor),(h-16)/(2*factor)));
+      const {minX,maxX,minY,maxY}=stickerBounds(w,h,clear,s,a);
+      x=clamp(x,minX,maxX);y=clamp(y,minY,maxY);
     }
+    piece.classList.toggle('logo-zone-hidden',occluded);
     piece.style.left=x+'px';piece.style.top=y+'px';
     piece.style.setProperty('--angle',a+'deg');
     piece.style.setProperty('--size',s+'px');
     piece.classList.toggle('low',y+s*.6+32>h);
     const halfLabel=p.title.length*3.8+15;
-    front.style.setProperty('--label-adjust',(clamp(x,halfLabel,w-halfLabel)-x)+'px');
-    front.inert=i===current||!!(active&&small);
+    front.style.setProperty('--label-adjust',(clamp(x,(active?0:clear)+halfLabel,Math.max((active?0:clear)+halfLabel,w-halfLabel))-x)+'px');
+    front.inert=i===current||occluded||!!(active&&small);
     front.setAttribute('aria-expanded',i===current?'true':'false');
   });
 }
