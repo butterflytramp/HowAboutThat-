@@ -702,7 +702,9 @@ button { border:0; cursor:pointer; font:inherit; }
 }
 
 @media (max-width: 600px) {
-  .hero-mobile-copy { font-size:min(13.7vw,9svh); }
+  .hero-mobile-copy { font-size:min(13.7vw,9svh); line-height:1.22; gap:.02em; }
+  .hero-mobile-copy .mobile-emphasis { line-height:1.28; }
+  .hero-mobile-copy .mobile-emphasis + .mobile-emphasis { margin-top:.025em; }
   .panel { width:86%; }
   .people .heading h2 { font-size:clamp(29px,7.7vw,44px); }
   .profiles { display:flex; flex-direction:column; gap:38px; margin-top:38px; }
