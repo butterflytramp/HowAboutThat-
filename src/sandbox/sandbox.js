@@ -203,7 +203,7 @@ function layout(){
   const h=room.clientHeight,viewH=h-(active?0:extra*178);
   const slim=w<=680 || w/viewH<1.05;
   const points=slim?portrait:wide;
-  const titleSpace=64, rowHeight=(viewH-titleSpace)/4;
+  const titleSpace=w<=680?91:108, rowHeight=(viewH-titleSpace)/4;
   const size=slim ? Math.min(w*.225,rowHeight*.67):Math.min(w*.146,viewH*.276);
   const gutter=active?(w-active.card.offsetWidth)/2:0;
   let side=0;

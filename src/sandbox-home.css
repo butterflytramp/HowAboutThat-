@@ -7,3 +7,6 @@
 .sandbox-piece[data-sticker="config"] img{clip-path:inset(12% 0 0 0)}
 
 .sandbox-piece{touch-action:none;cursor:grab}.sandbox-piece.is-dragging{cursor:grabbing}.sandbox-piece.is-dragging img{filter:drop-shadow(0 10px 9px #0003)}
+
+.sandbox-topline .sandbox-identity{position:relative;width:clamp(84px,8vw,124px);aspect-ratio:426/383;overflow:hidden;mix-blend-mode:multiply;line-height:0;}
+.sandbox-topline .sandbox-identity img{position:absolute;display:block;max-width:none;width:173.71%;height:auto;left:-36.62%;top:-45.43%;filter:brightness(1.02);}
