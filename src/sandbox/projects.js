@@ -8,11 +8,24 @@ export const projects = [
     credit: 'Mallika · Bengaluru', art: 'config', size: 1.13, turn: -8
   },
   {
-    id: 'quiet-pune', title: 'Quiet Days in Pune', kind: 'Video postcard',
-    description: 'A parakeet drops in for a snack in Nanapeth. In October, Krishna, Neethi and Mallika took a trip to Pune and sent back a video postcard of the little things that caught their eye.',
-    link: 'https://www.instagram.com/p/DfCkd3UTtEV/', action: 'Watch the postcard',
-    credit: 'Pune · October 2026', still: 'postcard', alt: 'A green parakeet perched on a feeder in Nanapeth, Pune.',
-    size: 1.17, turn: 8
+    id: 'out-of-office', title: 'Out of office', kind: 'Travelogues',
+    description: 'Places we find ourselves in, and the little things that catch our eye. Travel stories from the HAT! team.',
+    size: 1.17, turn: 8,
+    // Add each new trip here. Stories get their own shareable hash links.
+    travelogues: [
+      {
+        id: 'bombay', place: 'Bombay', title: 'Bombay, not Lucknow', date: 'Nov 2026',
+        description: 'The team was in Bombay. Mallika thought we were in Lucknow. A little film from our trip, seen through the HAT! lens.',
+        link: 'https://www.instagram.com/p/DfrIHnQSidH/', action: 'Watch on Instagram',
+        credit: 'HAT! × Krishna Rangan', format: 'Travel film'
+      },
+      {
+        id: 'pune', place: 'Pune', title: 'Quiet Days in Pune', date: 'Oct 2026',
+        description: 'A parakeet drops in for a snack in Nanapeth. In October, Krishna, Neethi and Mallika took a trip to Pune and sent back a video postcard of the little things that caught their eye.',
+        link: 'https://www.instagram.com/p/DfCkd3UTtEV/', action: 'Watch on Instagram',
+        still: 'postcard', alt: 'A green parakeet perched on a feeder in Nanapeth, Pune.', credit: 'Pune · October 2026', format: 'Video postcard'
+      }
+    ]
   },
   {
     id: 'what-if', title: 'What If AI?', kind: 'Interactive story',

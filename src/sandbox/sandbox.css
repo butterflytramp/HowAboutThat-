@@ -293,3 +293,32 @@ h2{font:600 clamp(36px,5.9vh,52px)/1.035 Geist,sans-serif;letter-spacing:-.063em
    Leave space for the floating capsule rather than a full-width header band. */
 :root{--head:76px}
 .site-header.is-slim{align-self:start}
+
+/* One travel sticker, many stories: a compact editorial destination index. */
+.travel-paper{padding-bottom:28px}
+.travel-paper .travel-title{font-weight:600;margin:22px -4px 16px;line-height:1.02;letter-spacing:-.06em}
+.travel-paper .description{font-size:15px}
+.travel-shelf{display:flex;flex-direction:column;margin-top:23px;border-top:1px solid var(--ink)}
+.travel-entry{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 0 16px;text-align:left;border-bottom:1px solid var(--ink)}
+.travel-entry-main,.travel-entry-side{display:flex;flex-direction:column;min-width:0;gap:4px}
+.travel-city{font:600 clamp(28px,4.3vh,39px)/1.01 Geist,sans-serif;letter-spacing:-.06em}
+.travel-story-title{font:13px/1.25 var(--mono);letter-spacing:-.035em}
+.travel-entry-side{align-items:flex-end;flex-shrink:0;text-align:right}
+.travel-date,.travel-format{font:10px/1.2 var(--mono)}
+.travel-arrow{font-size:22px;line-height:1;color:#ff0004}
+.travel-entry:hover .travel-city,.travel-entry:focus-visible .travel-city{color:#ff0004}
+.travel-back{justify-content:start;font:12px/1.4 var(--mono);min-height:40px;text-decoration:underline;text-underline-offset:4px}
+.travel-place{font:11px/1.3 var(--mono);text-transform:uppercase;color:#ff0004;margin:9px 0 0}
+.travel-paper:has(.travel-place) .travel-title{text-align:left;margin:12px 0 15px}
+.travel-media{margin-top:18px;--media-height:clamp(130px,26svh,250px)}
+.travel-credit{margin:12px 0 0;font:11px/1.3 var(--mono)}
+.travel-paper .cta{margin-top:16px}
+@media(max-width:540px){
+  .travel-paper .travel-title{font-size:clamp(28px,8vw,39px);margin:16px 0}
+  .travel-entry{padding:14px 0;gap:8px}
+  .travel-city{font-size:30px}
+  .travel-story-title{font-size:12px}
+  .travel-entry-side{gap:3px}
+  .travel-date,.travel-format{font-size:10px}
+  .travel-shelf{margin-top:20px}
+}

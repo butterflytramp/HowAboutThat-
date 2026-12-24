@@ -1,4 +1,4 @@
-import {projects} from './projects.js';
+import {projects} from './projects.js?v=travelogues-1';
 
 const paperObserver = new ResizeObserver(layout);
 const $ = selector => document.querySelector(selector);
@@ -97,7 +97,63 @@ function movie(box,p){
   slate.append(poster,info);
   box.append(slate,caption);
 }
-function letter(p){
+// The travelogues live inside one flip-card, with a browsable collection and
+// independently addressable stories. Add entries in projects.js without adding stickers.
+function travelLetter(p, initialStory){
+  const card=make('article','paper travel-paper');
+  const meta=make('div','meta'), turn=button('Turn back',()=>closeCard(true),'turn');
+  const body=make('section','travel-body');
+  meta.append(make('span','','HAT! / SANDBOX'),turn);
+  card.append(meta,make('span','kind',p.kind),body);
+  function render(storyId, update=false, focus=false){
+    const story=p.travelogues.find(s=>s.id===storyId);
+    const heading=make('h2','travel-title',story?story.title:p.title);
+    heading.id='title-'+p.id;
+    heading.tabIndex=-1;
+    card.setAttribute('aria-labelledby',heading.id);
+    body.replaceChildren();
+    if(story){
+      const back=button('← All travelogues',()=>render(null,true,true),'travel-back');
+      body.append(back,make('p','travel-place',story.place+' · '+story.date),heading,make('p','description',story.description));
+      if(story.still){
+        const media=make('div','travel-media');
+        const anchor=link(story.link,'picture');
+        anchor.append(image(story.still,story.alt||story.title));
+        media.append(anchor);
+        body.append(media);
+      }
+      if(story.credit)body.append(make('p','travel-credit',story.credit));
+      const cta=link(story.link,'cta',story.action||'View travelogue');
+      cta.append(make('small','','↗'));
+      body.append(cta);
+    }else{
+      body.append(heading,make('p','description',p.description));
+      const shelf=make('div','travel-shelf');
+      shelf.setAttribute('role','group');
+      shelf.setAttribute('aria-label','Travelogues');
+      for(const trip of p.travelogues){
+        const entry=button('',()=>render(trip.id,true,true),'travel-entry');
+        entry.setAttribute('aria-label',trip.title+' — '+trip.place);
+        const main=make('span','travel-entry-main');
+        main.append(make('strong','travel-city',trip.place),make('span','travel-story-title',trip.title));
+        const side=make('span','travel-entry-side');
+        side.append(make('span','travel-date',trip.date),make('span','travel-format',trip.format),make('span','travel-arrow','↗'));
+        entry.append(main,side);
+        shelf.append(entry);
+      }
+      body.append(shelf);
+    }
+    card.dataset.story=story?.id||'';
+    if(update)address(p.id+(story?'/'+story.id:''),!story);
+    if(focus){heading.focus({preventScroll:true});window.scrollTo(0,0);}
+    if(card.isConnected)layout();
+  }
+  card.showStory=(id,update=false,focus=false)=>render(id,update,focus);
+  render(initialStory);
+  return card;
+}
+function letter(p, storyId){
+  if(p.travelogues)return travelLetter(p,storyId);
   const card = make('article','paper');
   const meta = make('div','meta'), heading=make('h2','',p.title);
   const turn=button('Turn back',()=>closeCard(true),'turn');
@@ -174,7 +230,7 @@ const pieces = projects.map((p,i)=>{
   piece.append(shell);
   canvas.append(piece);
   const row=button('',()=>show(i,true),'row');
-  row.append(make('small','',two(i+1)),image('sticker-'+p.id),make('span','',p.title),make('small','',p.kind));
+  row.append(make('small','',two(i+1)),image('sticker-'+p.id),make('span','',p.title),make('small','',p.travelogues ? p.travelogues.length+' travelogues' : p.kind));
   list.append(row);
   front.onpointerdown = e=>{
     if(e.button!==0||e.isPrimary===false||current>=0)return;
@@ -304,8 +360,12 @@ function retire(){
     prev.card=null;
   },700);
 }
-function show(i,byIndex=false,update=true){
-  if(i===current||!pieces[i])return;
+function show(i,byIndex=false,update=true,storyId=null){
+  if(!pieces[i])return;
+  if(i===current){
+    if(pieces[i].card?.showStory)pieces[i].card.showStory(storyId,update,true);
+    return;
+  }
   const fresh=current<0;
   if(fresh)fromList=byIndex;
   if(indexed)setList(false,false);
@@ -314,7 +374,7 @@ function show(i,byIndex=false,update=true){
   const item=pieces[i],p=projects[i];
   clearTimeout(item.timer);
   item.card?.remove();
-  item.card=letter(p);
+  item.card=letter(p,storyId);
   item.shell.append(item.card);
   paperObserver.observe(item.card);
   item.piece.classList.remove('retiring');
@@ -327,7 +387,7 @@ function show(i,byIndex=false,update=true){
   toggle.querySelector('svg').style.display='none';
   layout();
   item.piece.classList.add('selected');
-  if(update)address(p.id,!fresh);
+  if(update)address(p.id+(item.card.dataset.story?'/'+item.card.dataset.story:''),!fresh);
   window.scrollTo(0,0);
   item.card.querySelector('h2').focus({preventScroll:true});
 }
@@ -365,9 +425,15 @@ function setList(open,update=true){
   window.scrollTo(0,0);
 }
 function locate(){
-  const hash=location.hash.slice(1);
-  const i=projects.findIndex(p=>p.id===hash);
-  if(i>=0)show(i,false,false);
+  let hash=location.hash.slice(1);
+  // Preserve existing shared links to the original Pune sticker.
+  if(hash==='quiet-pune'){
+    hash='out-of-office/pune';
+    address(hash,true);
+  }
+  const [id,storyId]=hash.split('/');
+  const i=projects.findIndex(p=>p.id===id);
+  if(i>=0)show(i,false,false,storyId);
   else{closeCard(false,false);setList(hash==='index',false)}
 }
 toggle.onclick=()=>current>=0?closeCard(true):setList(!indexed);
