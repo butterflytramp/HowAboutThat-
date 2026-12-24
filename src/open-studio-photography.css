@@ -165,3 +165,7 @@
   }
 }
 
+
+/* Appointment copy may wrap at intermediate and phone widths. */
+.open-studio--photography-first .open-studio__hours { white-space: normal; min-width: 0; }
+.open-studio--photography-first .open-studio__hours strong { max-width: 22ch; }
