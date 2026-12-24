@@ -261,3 +261,11 @@ h2{font:600 clamp(36px,5.9vh,52px)/1.035 Geist,sans-serif;letter-spacing:-.063em
 @media(max-width:680px) and (orientation:landscape){
   .site-header{position:relative;top:auto}
 }
+
+/* Preserve the supplied artwork; crop only its surrounding whitespace in the layout. */
+#room h1.sandbox-identity{width:clamp(96px,9vw,142px);aspect-ratio:426/383;overflow:hidden;margin:0;line-height:0;mix-blend-mode:multiply;}
+.sandbox-identity img{position:absolute;display:block;max-width:none;width:173.71%;height:auto;left:-36.62%;top:-45.43%;filter:brightness(1.02);}
+#room.open h1.sandbox-identity{width:94px;top:16px;}
+#index{margin-top:max(174px,20vh);}
+@media(max-width:950px){#room h1.sandbox-identity{width:82px;top:15px;}#index{margin-top:116px;}}
+@media(max-width:680px){#room h1.sandbox-identity{width:70px;top:13px;}#index{margin-top:104px;}}
