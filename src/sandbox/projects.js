@@ -36,11 +36,25 @@ export const projects = [
   },
   {
     id: 'podcast', title: 'This & That!', kind: 'Studio conversations',
-    description: 'When you remember an animated scene, do you hear the music too? For the seventh edition of This & That!, Nikunj Patel, founder of Studio Moebius, joined us to talk about how sound and movement work together.',
-    link: 'https://www.instagram.com/p/DUVlZWrknEt/', action: 'Watch the full reel',
-    video: 'motion', still: 'nikunj', alt: 'Nikunj Patel discusses animation and music in This & That!',
-    slate: 'Memory in Motion', credit: 'With Nikunj Patel', duration: '00:18',
-    size: 1.28, turn: 9
+    description: 'A series of conversations with curious, creative people about what they make, how they think and everything in between.',
+    size: 1.28, turn: 9,
+    // Add each conversation here; the sticker and archive URL remain the same.
+    interviews: [
+      {
+        id: 'nikunj-patel', guest: 'Nikunj Patel', title: 'Memory in Motion', edition: 'Edition 07',
+        description: 'When you remember an animated scene, do you hear the music too? For the seventh edition of This & That!, Nikunj Patel, founder of Studio Moebius, joined us to talk about how sound and movement work together.',
+        link: 'https://www.instagram.com/p/DUVlZWrknEt/', action: 'Watch the full reel',
+        video: 'motion', still: 'nikunj', alt: 'Nikunj Patel discusses animation and music in This & That!',
+        slate: 'Memory in Motion', credit: 'With Nikunj Patel', duration: '00:18'
+      },
+      {
+        id: 'anant-ahuja', guest: 'Anant Ahuja', title: 'First in-person session', date: 'Sep 2025',
+        description: 'We took This & That! offline for our first in-person session, with Anant Ahuja (@typethug). Kale Salad Symphony was our location partner.',
+        link: 'https://www.instagram.com/p/DPBsQd-kkwP/', action: 'Watch on Instagram',
+        still: 'anant-ahuja', alt: 'Anant Ahuja speaking into a microphone during the in-person This & That! session.',
+        credit: 'Captured by @yasar_ta'
+      }
+    ]
   },
   {
     id: 'roach', title: 'The Persistent Cockroach', kind: 'Browser game',

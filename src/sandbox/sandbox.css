@@ -333,3 +333,22 @@ h2{font:600 clamp(36px,5.9vh,52px)/1.035 Geist,sans-serif;letter-spacing:-.063em
   .travel-date,.travel-format{font-size:10px}
   .travel-shelf{margin-top:20px}
 }
+
+/* Guest-led interview archive; preserve the existing travelogue index and card system. */
+.interview-paper .travel-entry{gap:12px}
+.interview-paper .travel-entry-main{flex:1}
+.interview-paper .travel-city{font-size:clamp(24px,3.7vh,34px);line-height:1.05}
+.interview-paper .interview-thumb{
+  width:70px;height:70px;object-fit:cover;flex:0 0 70px;margin:0;object-position:center;
+}
+.interview-paper .travel-entry-side{gap:8px}
+.interview-paper .travel-date{white-space:nowrap}
+.interview-paper .travel-arrow{font-size:24px}
+.interview-paper .travel-place{line-height:1.4}
+@media(max-width:540px){
+  .interview-paper .interview-thumb{width:52px;height:60px;flex-basis:52px}
+  .interview-paper .travel-entry{gap:9px}
+  .interview-paper .travel-city{font-size:clamp(20px,6vw,26px);letter-spacing:-.05em}
+  .interview-paper .travel-entry-side{gap:5px}
+  .interview-paper .travel-date{font-size:9px}
+}
