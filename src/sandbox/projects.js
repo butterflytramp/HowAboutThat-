@@ -17,7 +17,7 @@ export const projects = [
         id: 'bombay', place: 'Bombay', title: 'Bombay, not Lucknow', date: 'Nov 2026',
         description: 'The team was in Bombay. Mallika thought we were in Lucknow. A little film from our trip, seen through the HAT! lens.',
         link: 'https://www.instagram.com/p/DfrIHnQSidH/', action: 'Watch on Instagram',
-        credit: 'HAT! × Krishna Rangan', format: 'Travel film'
+        still: 'bombay-title', alt: 'Bombay in golden cursive lettering over rippling water.', credit: 'HAT! × Krishna Rangan', format: 'Travel film'
       },
       {
         id: 'pune', place: 'Pune', title: 'Quiet Days in Pune', date: 'Oct 2026',

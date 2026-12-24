@@ -271,13 +271,24 @@ h2{font:600 clamp(36px,5.9vh,52px)/1.035 Geist,sans-serif;letter-spacing:-.063em
 @media(max-width:680px){#room h1.sandbox-identity{width:70px;top:13px;}#index{margin-top:104px;}}
 
 
-/* The logo's window sits on the room's actual grid, below stickers and the logo. */
+/* The traveling O uses exactly the same pixels as the supplied identity.
+   Crop out its original slot only while it is in flight, then restore the full logo. */
+.sandbox-identity.o-away img{
+  clip-path:polygon(0 0,100% 0,100% 100%,62% 100%,62% 50.4%,37.8% 50.4%,37.8% 100%,0 100%);
+}
 .sandbox-grid-o{
-  position:absolute; top:0; left:0; z-index:0;
-  width:var(--grid); height:var(--grid); pointer-events:none;
-  background:#ff0000;
-  clip-path:polygon(evenodd,0 0,86% 0,100% 11%,100% 100%,12% 100%,0 86%,0 0,6% 6%,6% 86%,86% 86%,86% 6%,6% 6%);
-  transition:none; will-change:transform;
+  position:absolute;top:0;left:0;z-index:0;
+  width:var(--grid);height:var(--grid);pointer-events:none;
+  background-image:url("assets/sandbox-identity.webp");
+  background-repeat:no-repeat;background-size:435.2941176% 406.5934066%;
+  background-position:49.8245614% 67.3835125%;
+  mix-blend-mode:multiply;filter:brightness(1.02);
+  transition:none;will-change:transform,width,height;
+}
+.sandbox-grid-o.gliding{
+  transition:transform var(--o-flight-duration,190ms) cubic-bezier(.22,.72,.24,1),
+    width var(--o-flight-duration,190ms) cubic-bezier(.22,.72,.24,1),
+    height var(--o-flight-duration,190ms) cubic-bezier(.22,.72,.24,1);
 }
 #room.open .sandbox-grid-o,
 #room:has(#index:not([hidden])) .sandbox-grid-o{display:none!important;}

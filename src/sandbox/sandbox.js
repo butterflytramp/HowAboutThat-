@@ -1,4 +1,4 @@
-import {projects} from './projects.js?v=travelogues-1';
+import {projects} from './projects.js?v=travelogues-2';
 
 const paperObserver = new ResizeObserver(layout);
 const $ = selector => document.querySelector(selector);
