@@ -291,7 +291,7 @@ function layout(){
   // The paper sets the scene height on short screens. It is never internally scrolled.
   const capacity=wide.length;
   const extra=projects.length>capacity?Math.ceil((projects.length-capacity)/(usable<420?2:4)):0;
-  const base=room.getBoundingClientRect().top+scrollY+document.querySelector('footer').offsetHeight;
+  const base=room.getBoundingClientRect().top+scrollY+document.querySelector('.sandbox-toolbar').offsetHeight;
   room.style.height=active?ch+(w<=540?26:44)+'px':extra?'calc(100svh - '+base+'px + '+extra*178+'px)':'';
   const h=room.clientHeight,viewH=h-(active?0:extra*178);
   const slim=usable<680 || usable/viewH<1.02;
@@ -476,7 +476,7 @@ $('#shuffle').onclick=()=>{
 document.addEventListener('click',e=>{
   if(current<0||pieces[current].card.contains(e.target))return;
   // Explicit header and footer controls keep their navigation behavior.
-  if(e.target.closest('header a,header button,footer button,#site-menu'))return;
+  if(e.target.closest('header a,header button,.sandbox-toolbar button,.inner-page-footer a,#site-menu'))return;
   e.preventDefault();
   e.stopPropagation();
   closeCard(true);

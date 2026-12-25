@@ -32,7 +32,7 @@
   function measure(){
     const size=parseFloat(getComputedStyle(room).backgroundSize),w=room.clientWidth;
     const rect=room.getBoundingClientRect(),logoRect=localBounds(title,rect);
-    const viewportRoom=window.innerHeight-(rect.top+window.scrollY)-(document.querySelector('footer')?.offsetHeight||0);
+    const viewportRoom=window.innerHeight-(rect.top+window.scrollY)-(document.querySelector('.sandbox-toolbar')?.offsetHeight||0);
     const wall=Math.min(room.clientHeight,floor.offsetTop,Math.max(size,viewportRoom));
     if(!Number.isFinite(size)||size<=0||w<size)return null;
     const startX=((w-size)/2%size+size)%size;
