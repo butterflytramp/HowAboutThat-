@@ -46,6 +46,8 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://howaboutthat.in/#organization","name":"How About That!","alternateName":["Studio HAT!","Studio How About That!"],"url":"https://howaboutthat.in/","logo":"https://howaboutthat.in/assets/hat-logo-transparent.png","description":"How About That! is a strategy-led design and technology studio in Bengaluru. Brand strategy, identity, UX, content and digital build under one roof.","email":"hello@howaboutthat.in","address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressRegion":"Karnataka","addressCountry":"IN"},"sameAs":["https://www.instagram.com/studiohowaboutthat/","https://www.linkedin.com/company/studiohowaboutthat/"],"knowsAbout":["Brand strategy","Brand identity","Packaging design","User experience design","Digital product design","Content and motion design","Web and app development"]},{"@type":"WebSite","@id":"https://howaboutthat.in/#website","name":"How About That!","alternateName":"Studio HAT!","url":"https://howaboutthat.in/","publisher":{"@id":"https://howaboutthat.in/#organization"}},{"@type":"AboutPage","@id":"https://howaboutthat.in/studio#webpage","url":"https://howaboutthat.in/studio","name":"About Our Bengaluru Design Studio | How About That!","description":"Meet the How About That! team, our strategy-led approach to design and build, the clients we work best with and our studio in Bengaluru.","isPartOf":{"@id":"https://howaboutthat.in/#website"},"publisher":{"@id":"https://howaboutthat.in/#organization"},"inLanguage":"en-IN","breadcrumb":{"@id":"https://howaboutthat.in/studio#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://howaboutthat.in/studio#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://howaboutthat.in/"},{"@type":"ListItem","position":2,"name":"About Our Bengaluru Design Studio","item":"https://howaboutthat.in/studio"}]}]}</script>
 <script src="/analytics.js" defer></script>
 <link rel="stylesheet" href="/inner-page-footer.css">
+<link rel="stylesheet" href="/studio-rules.css">
+<script defer src="/studio-rules.js"></script>
 </head>
 <body class="hat-red-stair-hero studio-page">
 <a class="studio-skip" href="#main">Skip to content</a>
@@ -67,7 +69,13 @@
 <div id="top" class="home-fold-stack"><main id="main">
 <section class="studio-hero" aria-labelledby="hero-title">
   <div class="hero screen">
-    <figure class="media" role="img" aria-label="Cutout of ten people photographed from overhead" aria-hidden="true"><img src="/assets/studio/group-portrait-cutout.webp" alt="" draggable="false" width="1130" height="1392" loading="eager" decoding="async" fetchpriority="high"></figure>
+    <figure class="media landing-media" role="img" aria-label="Three black steps that form a staircase" aria-hidden="true">
+      <div class="landing">
+        <span class="landing-step"></span>
+        <span class="landing-step"></span>
+        <span class="landing-step"></span>
+      </div>
+    </figure>
     <h1 class="display" id="hero-title" aria-label="Making is easy now. Deciding is the job."><span class="line">Making is</span> <span class="line">easy now.</span> <span class="line">Deciding is the job.<span class="hero-highlight" data-copy="Deciding is the job." aria-hidden="true"></span></span><span class="hero-mobile-copy"><span>Making is</span><span>easy now.</span><span class="mobile-emphasis" data-copy="Deciding is">Deciding is</span><span class="mobile-emphasis" data-copy="the job.">the job.</span></span></h1>
     <p class="intro">Strategy, design and build.<br>The same people on all three.</p>
     <div class="actions">
@@ -140,6 +148,7 @@
         </table>
 </section>
 
+<section id="house-rules" aria-labelledby="rules-title"><div class="hr-head"><h2 id="rules-title">Yes, we do.</h2><button class="hr-switch" type="button" role="switch" aria-label="Show what we don’t do" aria-checked="false"><span class="hr-track" aria-hidden="true"></span><span class="hr-alt">No, we don’t.</span></button></div><div class="hr-grid"></div></section>
 <section class="fit-screen wrong" id="fit" aria-labelledby="wrong-heading">
   <h2 id="wrong-heading">We are the<br>wrong call for<br>most briefs.</h2>
   <div><h3>The wrong call when</h3><ul>
