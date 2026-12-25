@@ -20,6 +20,12 @@
   isolation: isolate;
 }
 
+.inner-page-footer--light {
+  --inner-footer-muted: #737373;
+  background: #fff;
+  color: #000;
+}
+
 .inner-page-footer *,
 .inner-page-footer *::before,
 .inner-page-footer *::after {
@@ -44,6 +50,10 @@
 .inner-page-footer a:focus-visible {
   outline: 2px solid #fff;
   outline-offset: 6px;
+}
+
+.inner-page-footer--light a:focus-visible {
+  outline-color: currentColor;
 }
 
 .inner-page-footer .inner-footer__cta {
