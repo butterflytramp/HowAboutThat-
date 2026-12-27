@@ -25,3 +25,8 @@
 .kula-video video[hidden] {
   display: none;
 }
+
+/* Extend the current frame's edge colours on wide screens without cropping it. */
+.figma-gallery > figure.kula-pillars {
+  background: linear-gradient(90deg, var(--kula-frame-left, #fae6fc) 50%, var(--kula-frame-right, #fae6fc) 50%);
+}
