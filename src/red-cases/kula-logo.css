@@ -1,0 +1,37 @@
+.figma-gallery > figure.kula-logo {
+  background: #0e5543;
+}
+
+.kula-logo video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #0e5543;
+}
+
+.kula-logo video[hidden],
+.kula-logo button[hidden] {
+  display: none;
+}
+
+.kula-logo button {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: #0009;
+  color: #fff;
+  font: 400 17px/1 Arial, sans-serif;
+  cursor: pointer;
+}
+
+.kula-logo button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
