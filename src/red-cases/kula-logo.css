@@ -1,9 +1,18 @@
+.figma-gallery > figure.kula-video {
+  position: relative;
+  isolation: isolate;
+}
+
 .figma-gallery > figure.kula-logo {
-  background: var(--kula-logo-green, #0e5543);
+  background: #0e5543;
 }
 
 .figma-gallery > figure.kula-trendspotting {
-  background: linear-gradient(90deg, var(--kula-frame-left, #fff) 50%, var(--kula-frame-right, #fff) 50%);
+  background: #fff;
+}
+
+.figma-gallery > figure.kula-pillars {
+  background: #fae6fc;
 }
 
 .kula-video video {
@@ -14,19 +23,22 @@
   object-fit: contain;
 }
 
-.kula-logo video {
-  background: var(--kula-logo-green, #0e5543);
+.kula-video.has-video-surface video {
+  opacity: 0;
+  pointer-events: none;
 }
 
-.kula-trendspotting video {
-  background: linear-gradient(90deg, var(--kula-frame-left, #fff) 50%, var(--kula-frame-right, #fff) 50%);
+.kula-video > .kula-video-surface {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 
-.kula-video video[hidden] {
+.kula-video video[hidden],
+.kula-video > .kula-video-surface[hidden] {
   display: none;
-}
-
-/* Extend the current frame's edge colours on wide screens without cropping it. */
-.figma-gallery > figure.kula-pillars {
-  background: linear-gradient(90deg, var(--kula-frame-left, #fae6fc) 50%, var(--kula-frame-right, #fae6fc) 50%);
 }

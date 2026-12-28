@@ -1,109 +1,129 @@
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+
   document.querySelectorAll('.kula-video').forEach(banner => {
     const video = banner.querySelector('video');
+    const poster = banner.querySelector('.plate-art');
+    const canvas = document.createElement('canvas');
+    canvas.className = 'kula-video-surface';
+    canvas.setAttribute('aria-hidden', 'true');
+    canvas.hidden = true;
+    banner.append(canvas);
+    const context = canvas.getContext('2d', { alpha: false, colorSpace: 'srgb' });
+    if (!context) return;
+
+    const edges = document.createElement('canvas');
+    edges.width = 2;
+    edges.height = 32;
+    const edgeContext = edges.getContext('2d', { willReadFrequently: true, colorSpace: 'srgb' });
     let visible = false;
-    let frameRequest;
-    let edgeCanvas;
-    let edgeContext;
-    const extendFrameEdges = banner.classList.contains('kula-pillars') || banner.classList.contains('kula-trendspotting');
+    let frameRequest = null;
+    let usingVideoFrames = false;
 
-    function matchFrameEdges() {
-      if (!extendFrameEdges || !video.videoWidth) return;
+    function dominantColour(data, side) {
+      const counts = new Map();
+      let best = '#fff';
+      let most = 0;
+      for (let y = 0; y < 32; y++) {
+        const i = (y * 2 + side) * 4;
+        const colour = `rgb(${data[i]} ${data[i + 1]} ${data[i + 2]})`;
+        const count = (counts.get(colour) || 0) + 1;
+        counts.set(colour, count);
+        if (count > most) { most = count; best = colour; }
+      }
+      return best;
+    }
+
+    function paint(source) {
+      const sourceWidth = source.videoWidth || source.naturalWidth;
+      const sourceHeight = source.videoHeight || source.naturalHeight;
+      if (!sourceWidth || !sourceHeight || !banner.clientWidth || !banner.clientHeight) return false;
       try {
-        if (!edgeCanvas) {
-          edgeCanvas = document.createElement('canvas');
-          edgeCanvas.width = 2;
-          edgeCanvas.height = 32;
-          edgeContext = edgeCanvas.getContext('2d', { willReadFrequently: true });
-        }
-        edgeContext.drawImage(video, 0, 0, 1, video.videoHeight, 0, 0, 1, 32);
-        edgeContext.drawImage(video, video.videoWidth - 1, 0, 1, video.videoHeight, 1, 0, 1, 32);
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+        const width = Math.round(banner.clientWidth * ratio);
+        const height = Math.round(banner.clientHeight * ratio);
+        if (canvas.width !== width) canvas.width = width;
+        if (canvas.height !== height) canvas.height = height;
+
+        edgeContext.drawImage(source, 0, 0, 1, sourceHeight, 0, 0, 1, 32);
+        edgeContext.drawImage(source, sourceWidth - 1, 0, 1, sourceHeight, 1, 0, 1, 32);
         const pixels = edgeContext.getImageData(0, 0, 2, 32).data;
-        for (let side = 0; side < 2; side++) {
-          const counts = new Map();
-          let colour;
-          let most = 0;
-          for (let y = 0; y < 32; y++) {
-            const i = (y * 2 + side) * 4;
-            const value = `rgb(${pixels[i]} ${pixels[i + 1]} ${pixels[i + 2]})`;
-            const count = (counts.get(value) || 0) + 1;
-            counts.set(value, count);
-            if (count > most) { most = count; colour = value; }
-          }
-          banner.style.setProperty(side ? '--kula-frame-right' : '--kula-frame-left', colour);
-        }
+        context.fillStyle = dominantColour(pixels, 0);
+        context.fillRect(0, 0, Math.ceil(width / 2), height);
+        context.fillStyle = dominantColour(pixels, 1);
+        context.fillRect(Math.floor(width / 2), 0, Math.ceil(width / 2), height);
+
+        const scale = Math.min(width / sourceWidth, height / sourceHeight);
+        const drawWidth = sourceWidth * scale;
+        const drawHeight = sourceHeight * scale;
+        context.drawImage(source, (width - drawWidth) / 2, (height - drawHeight) / 2, drawWidth, drawHeight);
+        // Frame and margins now use the same raster and colour conversion.
+        banner.classList.add('has-video-surface');
+        canvas.hidden = false;
+        return true;
       } catch (_) {
-        // Preserve the poster colour when frame sampling is unavailable.
+        banner.classList.remove('has-video-surface');
+        canvas.hidden = true;
+        return false;
       }
     }
 
-    function followFrame() {
-      matchFrameEdges();
-      frameRequest = video.requestVideoFrameCallback(followFrame);
+    function paintCurrent() {
+      if (!reduced.matches && !video.hidden && video.readyState >= 2) paint(video);
+      else paint(poster);
     }
 
+    function stopFrames() {
+      if (frameRequest === null) return;
+      if (usingVideoFrames) video.cancelVideoFrameCallback(frameRequest);
+      else cancelAnimationFrame(frameRequest);
+      frameRequest = null;
+    }
 
-    // Match the margins to the decoded frame, including browser colour conversion.
-    function matchGreen() {
-      if (!banner.classList.contains('kula-logo') || !video.videoWidth) return;
-      try {
-        const canvas = document.createElement('canvas');
-        canvas.width = canvas.height = 1;
-        const context = canvas.getContext('2d', { willReadFrequently: true });
-        context.drawImage(video, 0, 0, 1, 1, 0, 0, 1, 1);
-        const [r, g, b] = context.getImageData(0, 0, 1, 1).data;
-        banner.style.setProperty('--kula-logo-green', `rgb(${r} ${g} ${b})`);
-      } catch (_) {
-        // The original green remains the fallback if frame sampling is unavailable.
-      }
+    function scheduleFrame() {
+      if (frameRequest !== null || video.paused || !visible || document.hidden || reduced.matches) return;
+      usingVideoFrames = typeof video.requestVideoFrameCallback === 'function';
+      const next = () => {
+        frameRequest = null;
+        if (video.paused || !visible || document.hidden || reduced.matches) return;
+        paint(video);
+        scheduleFrame();
+      };
+      frameRequest = usingVideoFrames ? video.requestVideoFrameCallback(next) : requestAnimationFrame(next);
     }
 
     function update() {
       if (!visible || document.hidden || reduced.matches) {
+        stopFrames();
         video.pause();
-        if (reduced.matches) {
-          video.hidden = true;
-          banner.style.removeProperty('--kula-logo-green');
-          banner.style.removeProperty('--kula-frame-left');
-          banner.style.removeProperty('--kula-frame-right');
-        }
+        if (reduced.matches) { video.hidden = true; paint(poster); }
         return;
       }
       video.muted = true;
-      video.play().catch(() => {});
+      video.play().then(scheduleFrame).catch(() => paint(poster));
     }
 
-    video.addEventListener('loadeddata', matchFrameEdges);
-    video.addEventListener('timeupdate', () => {
-      if (!video.requestVideoFrameCallback) matchFrameEdges();
-    });
+    poster.addEventListener('load', () => { if (video.hidden) paint(poster); });
+    if (poster.complete) paint(poster);
     video.addEventListener('playing', () => {
-      matchGreen();
-      matchFrameEdges();
-      if (extendFrameEdges && video.requestVideoFrameCallback && frameRequest === undefined) {
-        frameRequest = video.requestVideoFrameCallback(followFrame);
-      }
       video.hidden = false;
+      paint(video);
+      scheduleFrame();
     });
-    video.addEventListener('pause', () => {
-      if (frameRequest !== undefined) video.cancelVideoFrameCallback(frameRequest);
-      frameRequest = undefined;
-    });
+    video.addEventListener('pause', stopFrames);
     video.addEventListener('error', () => {
+      stopFrames();
       video.hidden = true;
-      banner.style.removeProperty('--kula-logo-green');
+      paint(poster);
     });
     reduced.addEventListener('change', update);
     document.addEventListener('visibilitychange', update);
+    new ResizeObserver(paintCurrent).observe(banner);
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(([entry]) => {
         visible = entry.isIntersecting;
         update();
       }, { threshold: 0.15 }).observe(banner);
-    } else {
-      visible = true;
-      update();
-    }
+    } else { visible = true; update(); }
   });
 })();
