@@ -56,28 +56,26 @@
   overflow: hidden;
   background: #003ae4;
 }
-.pet-cards img {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 98%;
+.pet-track {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+.pet-cards .pet-track img {
+  flex: 0 0 98%;
+  min-width: 0;
+  margin: 0 1%;
   height: auto;
-  transform: translate(-50%, -50%);
 }
-.pet-cards img + img { display: none; }
 @media (prefers-reduced-motion: no-preference) {
-  .pet-cards img {
-    display: block;
-    animation: pet-swipe 10.5s infinite cubic-bezier(.65,0,.25,1);
+  .pet-track {
+    animation: pet-swipe 10.5s infinite cubic-bezier(.45, 0, .25, 1);
   }
-  .pet-cards img:nth-child(2) { animation-delay: -7s; }
-  .pet-cards img:nth-child(3) { animation-delay: -3.5s; }
 }
+/* The last slot repeats the first card for a seamless reset. */
 @keyframes pet-swipe {
-  0%, 27% { transform: translate(-50%, -50%); }
-  33.333%, 60% { transform: translate(-155%, -50%); }
-  61% { visibility: hidden; }
-  62% { visibility: hidden; transform: translate(55%, -50%); }
-  63%, 93.667% { visibility: visible; transform: translate(55%, -50%); }
-  100% { transform: translate(-50%, -50%); }
+  0%, 25% { transform: translateX(0); }
+  33.333%, 58.333% { transform: translateX(-100%); }
+  66.667%, 91.667% { transform: translateX(-200%); }
+  100% { transform: translateX(-300%); }
 }
