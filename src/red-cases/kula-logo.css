@@ -3,7 +3,7 @@
 }
 
 .figma-gallery > figure.kula-trendspotting {
-  background: #fff;
+  background: linear-gradient(90deg, var(--kula-frame-left, #fff) 50%, var(--kula-frame-right, #fff) 50%);
 }
 
 .kula-video video {
@@ -19,7 +19,7 @@
 }
 
 .kula-trendspotting video {
-  background: #fff;
+  background: linear-gradient(90deg, var(--kula-frame-left, #fff) 50%, var(--kula-frame-right, #fff) 50%);
 }
 
 .kula-video video[hidden] {

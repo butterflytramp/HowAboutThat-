@@ -6,7 +6,7 @@
     let frameRequest;
     let edgeCanvas;
     let edgeContext;
-    const extendFrameEdges = banner.classList.contains('kula-pillars');
+    const extendFrameEdges = banner.classList.contains('kula-pillars') || banner.classList.contains('kula-trendspotting');
 
     function matchFrameEdges() {
       if (!extendFrameEdges || !video.videoWidth) return;
@@ -74,6 +74,10 @@
       video.play().catch(() => {});
     }
 
+    video.addEventListener('loadeddata', matchFrameEdges);
+    video.addEventListener('timeupdate', () => {
+      if (!video.requestVideoFrameCallback) matchFrameEdges();
+    });
     video.addEventListener('playing', () => {
       matchGreen();
       matchFrameEdges();
