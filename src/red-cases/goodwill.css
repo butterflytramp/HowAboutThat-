@@ -48,3 +48,36 @@
     padding: 10vw 7vw;
   }
 }
+
+.figma-gallery .pet-offers { position: relative; }
+.pet-cards {
+  position: absolute;
+  inset: 38% 6.5% 19.5% 56.5%;
+  overflow: hidden;
+  background: #003ae4;
+}
+.pet-cards img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 98%;
+  height: auto;
+  transform: translate(-50%, -50%);
+}
+.pet-cards img + img { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .pet-cards img {
+    display: block;
+    animation: pet-swipe 10.5s infinite cubic-bezier(.65,0,.25,1);
+  }
+  .pet-cards img:nth-child(2) { animation-delay: -7s; }
+  .pet-cards img:nth-child(3) { animation-delay: -3.5s; }
+}
+@keyframes pet-swipe {
+  0%, 27% { transform: translate(-50%, -50%); }
+  33.333%, 60% { transform: translate(-155%, -50%); }
+  61% { visibility: hidden; }
+  62% { visibility: hidden; transform: translate(55%, -50%); }
+  63%, 93.667% { visibility: visible; transform: translate(55%, -50%); }
+  100% { transform: translate(-50%, -50%); }
+}
