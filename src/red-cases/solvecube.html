@@ -46,12 +46,18 @@
     .solve-film {
       display: grid;
       place-items: center;
-      padding: 6vw 0;
+      min-height: 100svh;
       background: #291a4a;
+      padding-block: 8svh;
+      box-sizing: border-box;
+    }
+    /* Reserve the full fold before the next project. */
+    .solve-film + .case-next-showcase {
+      margin-top: 0;
     }
     .solve-film video {
       box-sizing: border-box;
-      width: min(92%, 100svh, 820px);
+      width: min(92%, 104svh, 820px);
       aspect-ratio: 1366 / 1024;
       object-fit: contain;
       border: 2px solid white;
