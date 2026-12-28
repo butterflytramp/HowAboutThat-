@@ -1,19 +1,6 @@
-.figma-gallery > figure.kula-video {
-  position: relative;
-  isolation: isolate;
-}
-
-.figma-gallery > figure.kula-logo {
-  background: #0e5543;
-}
-
-.figma-gallery > figure.kula-trendspotting {
-  background: #fff;
-}
-
-.figma-gallery > figure.kula-pillars {
-  background: #fae6fc;
-}
+.figma-gallery > figure.kula-logo { background: #0e5543; }
+.figma-gallery > figure.kula-trendspotting { background: #fff; }
+.figma-gallery > figure.kula-pillars { background: #fae6fc; }
 
 .kula-video video {
   position: absolute;
@@ -22,12 +9,17 @@
   height: 100%;
   object-fit: contain;
 }
+.kula-logo video { background: #0e5543; }
+.kula-video video[hidden] { display: none; }
 
+.figma-gallery > figure.kula-video {
+  position: relative;
+  isolation: isolate;
+}
 .kula-video.has-video-surface video {
   opacity: 0;
   pointer-events: none;
 }
-
 .kula-video > .kula-video-surface {
   position: absolute;
   inset: 0;
@@ -37,8 +29,4 @@
   height: 100%;
   pointer-events: none;
 }
-
-.kula-video video[hidden],
-.kula-video > .kula-video-surface[hidden] {
-  display: none;
-}
+.kula-video > .kula-video-surface[hidden] { display: none; }
