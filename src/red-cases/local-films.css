@@ -1,0 +1,66 @@
+.local-films {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3vw;
+  padding: 6vw 7vw;
+  background: #fff;
+  scroll-margin-top: 8vh;
+}
+.local-films video {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+}
+.local-films > video,
+.soda-device {
+  flex: 1280 1 0;
+  min-width: 0;
+}
+.local-films > video[width="406"] { flex-grow: 406; }
+.local-films .soda-phone { flex-grow: 424; }
+
+#website-films {
+  background: #efeffb;
+  color: #26216b;
+  gap: 4vw;
+}
+.soda-device {
+  position: relative;
+  border: clamp(1px, .14vw, 3px) solid currentColor;
+  border-radius: 2.4vw;
+  padding: .8vw;
+}
+.soda-device video { border-radius: 1.55vw; }
+.soda-device::before,
+.soda-phone::after {
+  content: '';
+  position: absolute;
+  background: currentColor;
+}
+.soda-phone::before {
+  width: 24%;
+  height: .48vw;
+  border-radius: 1vw;
+  top: .18vw;
+  left: 38%;
+}
+.soda-phone::after {
+  width: .23vw;
+  height: 10%;
+  right: -.3vw;
+  top: 27%;
+  border-radius: 1vw;
+}
+.soda-tablet::before {
+  width: .38vw;
+  height: .38vw;
+  border-radius: 50%;
+  left: calc(50% - .19vw);
+  top: .2vw;
+}
+@media (max-width: 640px) {
+  .local-films { padding: 9vw 4vw; }
+  #website-films { padding-inline: 4vw; }
+}
