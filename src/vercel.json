@@ -60,7 +60,17 @@
     },
     {
       "source": "/studio.html",
-      "destination": "/studio",
+      "destination": "/approach",
+      "permanent": true
+    },
+    {
+      "source": "/studio",
+      "destination": "/approach",
+      "permanent": true
+    },
+    {
+      "source": "/approach.html",
+      "destination": "/approach",
       "permanent": true
     },
     {
@@ -230,12 +240,12 @@
     },
     {
       "source": "/about-us",
-      "destination": "/studio",
+      "destination": "/approach",
       "permanent": true
     },
     {
       "source": "/our-approach",
-      "destination": "/studio",
+      "destination": "/approach",
       "permanent": true
     },
     {
@@ -322,8 +332,8 @@
       "destination": "/RedWork.html"
     },
     {
-      "source": "/studio",
-      "destination": "/studio.html"
+      "source": "/approach",
+      "destination": "/approach.html"
     },
     {
       "source": "/share-a-brief",

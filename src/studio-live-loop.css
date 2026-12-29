@@ -1,0 +1,22 @@
+/* One shared, lazily activated ambient video for the two studio visit folds. */
+figure[data-studio-loop] {
+  isolation: isolate;
+  overflow: hidden;
+}
+figure[data-studio-loop] > .studio-loop__video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  pointer-events: none;
+}
+figure[data-studio-loop].studio-loop--ready > .studio-loop__video { opacity: 1; }
+.open-studio--photography-first figure[data-studio-loop] > .studio-loop__poster,
+.open-studio--photography-first figure[data-studio-loop] > .studio-loop__video {
+  /* Keep the wall projections and performers in the wider homepage crop. */
+  object-position: center 22%;
+}
