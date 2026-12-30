@@ -1,11 +1,11 @@
 (() => {
   const trigger = document.querySelector('.work-filter-trigger');
   const dialog = document.querySelector('.work-filter-dialog');
-  const footer = document.querySelector('.work-footer');
+  const footer = document.querySelector('.inner-page-footer, .work-footer');
   const results = document.querySelector('.work-results');
 
   function updateTrigger() {
-    const footerVisible = footer.getBoundingClientRect().top < window.innerHeight;
+    const footerVisible = footer && footer.getBoundingClientRect().top < window.innerHeight;
     trigger.hidden = dialog.open || footerVisible;
   }
 
