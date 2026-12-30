@@ -3,8 +3,8 @@
 .editorial-page {
   --editorial-size:clamp(31px,3.25vw,53px);
   --work-intro-top:76px;
-  --work-intro-bottom:clamp(42px,5.5svh,70px);
-  --editorial-end-space:clamp(48px,7vw,110px);
+  --work-intro-bottom:var(--hat-intro-gap);
+  --editorial-end-space:var(--hat-page-end);
   --work-intro-height:calc(var(--work-intro-top) + var(--editorial-size) * 2.16 + var(--work-intro-bottom));
   /* Preserve the Work grid's first-fold sizing, but never squeeze the
      two-column intro into an unusably narrow width on short displays. */
@@ -64,7 +64,7 @@
   .editorial-page {
     --editorial-size:clamp(31px,6.3vw,39px);
     --work-intro-top:46px;
-    --work-intro-bottom:40px;
+    --work-intro-bottom:var(--hat-intro-gap);
     --work-grid-width:100%;
   }
   .editorial-page .intro-composition {

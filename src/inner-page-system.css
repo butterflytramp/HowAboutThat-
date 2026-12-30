@@ -1,0 +1,115 @@
+/* HAT! inner-page design tokens. The outer grid is shared; custom artwork,
+   viewport-fit portfolios and approved dark/immersive treatments stay distinct. */
+:root {
+  --hat-page-gutter: clamp(18px, 2.7778vw, 64px);
+  --hat-content-max: 100rem;
+  --hat-header-height: 88px;
+  --hat-header-clearance: 24px;
+  --hat-section-space: clamp(40px, 5.5vw, 80px);
+  --hat-intro-gap: clamp(42px, 5.5svh, 70px);
+  --hat-page-end: clamp(48px, 7vw, 110px);
+  --hat-body: Geist, Arial, sans-serif;
+  --hat-display: Boldonse, Arial, sans-serif;
+}
+@media (max-width: 650px) {
+  :root { --hat-header-height: 76px; --hat-intro-gap: 40px; }
+}
+
+/* Keep the outer alignment consistent without adding margins to artwork. */
+body.editorial-page { --work-gutter: var(--hat-page-gutter); }
+:root:has(body.studio-page) { --edge: var(--hat-page-gutter); --opening-header: var(--hat-header-height); }
+:root:has(body.sandbox-page) { --gutter: var(--hat-page-gutter); }
+body.brief-page #hatscreenprint { --brief-edge: var(--hat-page-gutter); }
+body.brief-page #hatscreenprint .hat-frame {
+  padding-block-start: calc(var(--hat-header-height) + var(--hat-header-clearance));
+}
+body.studio-page .stages { padding-inline: var(--hat-page-gutter); }
+body.case-study .case-opening-layout {
+  max-inline-size: var(--hat-content-max);
+  padding-inline: var(--hat-page-gutter);
+}
+body.case-study .case-opening-story :is(.case-summary-text, .case-story-full > p) {
+  font-family: var(--hat-body);
+}
+body:has(>.inner-page-footer) .site-header:not(.is-slim) {
+  padding-inline: var(--hat-page-gutter);
+  height: var(--hat-header-height);
+}
+/* Do not let a full-width header's mobile button inherit a page-specific font. */
+body:has(>.inner-page-footer) .site-header .header-brief {
+  font-family: var(--hat-body);
+  text-transform: none;
+}
+
+/* Specialist and legal pages use the same navigation, white surface, grid
+   and editorial hierarchy as the rest of the site. */
+body.discovery-page {
+  background: #fff;
+  color: #080808;
+  font-family: var(--hat-body);
+}
+.discovery-page .site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.discovery-page .site-header:not(.is-slim) {
+  background: #fff;
+  color: #080808;
+  border-color: #0002;
+}
+.discovery-page .site-header button { border: 0; cursor: pointer; }
+.discovery-page .site-header .header-right { display: flex; align-items: center; }
+.discovery-page .site-header .brand { margin: 0; }
+.discovery-page .discovery-main {
+  max-inline-size: var(--hat-content-max);
+  padding: calc(var(--hat-header-height) + var(--hat-header-clearance) + var(--hat-intro-gap)) var(--hat-page-gutter) var(--hat-page-end);
+}
+.discovery-page .discovery-hero {
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: start;
+  padding-bottom: var(--hat-intro-gap);
+}
+.discovery-page .discovery-hero h1 {
+  font: 400 clamp(38px, 5.1vw, 80px)/1.28 var(--hat-display);
+  letter-spacing: -.05em;
+  max-width: 14ch;
+}
+.discovery-page .discovery-hero > p:last-child {
+  font: 400 clamp(18px, 2vw, 28px)/1.4 var(--hat-body);
+  letter-spacing: -.025em;
+  justify-self: end;
+  max-width: 40ch;
+  text-align: right;
+  text-wrap: pretty;
+}
+.discovery-page .discovery-section { margin-block: var(--hat-section-space); }
+.discovery-page .discovery-section:last-child { margin-bottom: 0; }
+.discovery-page .discovery-section h2 {
+  font: 600 clamp(24px, 3vw, 42px)/1.12 var(--hat-body);
+  letter-spacing: -.04em;
+}
+.discovery-page .discovery-section h3 {
+  font: 600 clamp(18px, 1.55vw, 24px)/1.3 var(--hat-body);
+  letter-spacing: -.025em;
+}
+.discovery-page .discovery-section :is(p,li) {
+  font: 400 clamp(16px, 1.25vw, 20px)/1.5 var(--hat-body);
+}
+.discovery-page .discovery-prose h2:not(:first-child) { margin-top: var(--hat-section-space); }
+.discovery-page .discovery-project img { border-radius: 10px; }
+.discovery-page .discovery-cta {
+  display: inline-flex; align-items: center;
+  padding: 13px 21px; min-height: 44px; border-radius: 999px;
+  background: #080808; color: white;
+  font: 500 16px/1.3 var(--hat-body);
+}
+.discovery-page .discovery-cta:hover { background: #ff0004; color: #080808; }
+@media(max-width:650px) {
+  .discovery-page .discovery-main {
+    padding-block-start: calc(var(--hat-header-height) + var(--hat-intro-gap));
+  }
+  .discovery-page .discovery-hero { grid-template-columns: 1fr; gap: 18px; }
+  .discovery-page .discovery-hero > p:last-child { justify-self: start; text-align: left; }
+}
