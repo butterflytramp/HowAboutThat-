@@ -264,11 +264,6 @@
       "permanent": true
     },
     {
-      "source": "/case-studies/GFI",
-      "destination": "/case-studies/gfi",
-      "permanent": true
-    },
-    {
       "source": "/case-studies/blinkx-wealth",
       "destination": "/case-studies/blinkx",
       "permanent": true

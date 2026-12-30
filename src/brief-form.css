@@ -1,4 +1,4 @@
-/* The form follows the Studio page's red, black, and Boldonse typography. */
+/* Full-black brief form with Geist typography. */
 body.brief-page {
   margin: 0;
   background: #050505;
@@ -117,8 +117,8 @@ body.brief-page {
 
 #hatscreenprint .hat-form :is(h1, h2) {
   margin: 0 0 clamp(22px, 3vw, 40px);
-  font: 400 clamp(32px, 5.1vw, 80px)/1.36 Boldonse, Arial, sans-serif;
-  letter-spacing: -.035em;
+  font: 600 clamp(32px, 6.7vw, 82px)/1.02 Geist, Arial, sans-serif;
+  letter-spacing: -.055em;
   text-transform: none;
   overflow-wrap: break-word;
 }
@@ -352,7 +352,7 @@ body.brief-page {
   }
 
   #hatscreenprint .hat-form :is(h1, h2) {
-    font-size: clamp(32px, 8vw, 55px);
+    font-size: clamp(34px, 10vw, 55px);
     margin-bottom: 25px;
   }
 
