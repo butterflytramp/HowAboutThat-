@@ -127,8 +127,13 @@ html:not(.ready) .intro,html:not(.ready) .actions { bottom:3%; }
 .profiles article:nth-child(4) {
   grid-column: 55 / 98;
   grid-row: 2;
-  --portrait-width: 17.55vw;
+  --portrait-width: 20vw;
   margin-top: 6.85vw;
+}
+.profiles article:nth-child(5) {
+  grid-column: 30 / 76;
+  grid-row: 3;
+  --portrait-width: 17.55vw;
 }
 .portrait {
   grid-column: 1;
@@ -609,7 +614,8 @@ button { border:0; cursor:pointer; font:inherit; }
   .profiles article:nth-child(n) { grid-column:auto; grid-row:auto; display:block; margin:0; width:100%; }
   .profiles article:nth-child(2) { width:86%; margin-top:9vw; justify-self:end; }
   .profiles article:nth-child(3) { width:76%; justify-self:start; }
-  .profiles article:nth-child(4) { width:65%; margin-top:8vw; justify-self:end; }
+  .profiles article:nth-child(4) { width:70%; margin-top:8vw; justify-self:end; }
+  .profiles article:nth-child(5) { width:62%; justify-self:end; }
   .profiles .portrait { padding:14px; font-size:clamp(12px,1.8vw,16px); }
   .profiles .profile-meta { margin-top:12px; gap:3px 10px; }
   .profiles h3 { font-size:clamp(19px,2.5vw,25px); }
@@ -711,7 +717,8 @@ button { border:0; cursor:pointer; font:inherit; }
   .profiles article:nth-child(n) { width:100%; margin:0; align-self:flex-start; }
   .profiles article:nth-child(2) { width:86%; align-self:flex-end; }
   .profiles article:nth-child(3) { width:76%; }
-  .profiles article:nth-child(4) { width:65%; align-self:flex-end; }
+  .profiles article:nth-child(4) { width:70%; align-self:flex-end; }
+  .profiles article:nth-child(5) { width:62%; }
   .profiles .profile-meta { flex-direction:column; align-items:start; gap:3px; }
   .profiles .bio { max-width:23ch; }
   /* Rotate the comparison matrix: stages down, providers across. */
