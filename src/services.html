@@ -37,7 +37,13 @@
 .services-page .services-main{min-height:100svh;background:#fff;color:#080808;padding-bottom:clamp(42px,7vh,96px)}
 .services-page .services-shell{max-inline-size:var(--work-grid-width);margin-inline:auto;container-type:inline-size}
 .services-page .services-content{padding-inline:var(--work-gutter)}
-.services-page .services-intro{padding-bottom:clamp(44px,7vh,88px)}
+.services-page{--services-header-height:88px}
+.services-page .site-header[data-home-header]:not(.is-slim){background:#fff;color:#080808;border-bottom-color:#0000001a;padding-inline:clamp(18px,2.5vw,42px)}
+.services-page .services-intro{padding-top:calc(var(--services-header-height) + clamp(34px,3.1vw,58px));padding-bottom:clamp(44px,7vh,88px)}
+@media(max-width:650px){
+ .services-page{--services-header-height:76px}
+ .services-page .site-header[data-home-header]:not(.is-slim){padding-inline:16px}
+}
 .services-page .services-subline{max-inline-size:var(--work-grid-width);margin:clamp(13px,1.65vw,26px) auto 0;font:400 clamp(18px,1.65vw,27px)/1.4 Geist,Arial,sans-serif;letter-spacing:-.025em}
 @media(max-width:590px){
  .services-page .services-intro{padding-bottom:36px}
@@ -144,11 +150,11 @@
 }
 @media(prefers-reduced-motion:reduce){.services-page .triptych,.services-page .symbol{transition:none}.services-page .open-area.revealed{animation:none}}
 </style>
-<noscript><style>.services-page .site-header[data-scroll-menu]{transform:none;visibility:visible}.services-page .work-intro{padding-top:90px}</style></noscript>
+
 </head>
 <body class="work-page red-work-page services-page">
 <a class="work-skip-link" href="#services-content">Skip to services</a>
-<header class="site-header is-slim" data-scroll-menu inert><a class="brand" href="/#top" aria-label="How About That! home">HAT!</a><div class="header-right"><a class="header-brief" href="/share-a-brief"><span>Share A Brief</span><span class="brief-arrow" aria-hidden="true">↗</span></a><button class="menu-toggle" aria-label="Open menu" aria-controls="site-menu" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 40 40" width="40" height="40" fill="currentColor" aria-hidden="true"><circle cx="8" cy="8" r="8"/><circle cx="32" cy="8" r="8"/><circle cx="8" cy="32" r="8"/><circle cx="32" cy="32" r="8"/></svg></button></div><dialog id="site-menu" aria-label="Site menu">
+<header class="site-header" data-home-header data-compact-on-scroll><a class="brand" href="/#top" aria-label="How About That! home">HAT!</a><div class="header-right"><a class="header-brief" href="/share-a-brief"><span>Share A Brief</span><span class="brief-arrow" aria-hidden="true">↗</span></a><button class="menu-toggle" aria-label="Open menu" aria-controls="site-menu" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 40 40" width="40" height="40" fill="currentColor" aria-hidden="true"><circle cx="8" cy="8" r="8"/><circle cx="32" cy="8" r="8"/><circle cx="8" cy="32" r="8"/><circle cx="32" cy="32" r="8"/></svg></button></div><dialog id="site-menu" aria-label="Site menu">
   <div class="menu-topbar"><button class="menu-close" type="button" aria-label="Close menu"><span>Close</span><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M7 7L25 25M25 7L7 25" stroke="currentColor" stroke-width="2.5"/></svg></button></div>
   <nav class="menu-links" aria-label="Main navigation">
     <a href="/approach"><span class="menu-label">Approach</span></a>
@@ -304,6 +310,10 @@
   </div>
 </footer>
 <script src="/site-menu.js" defer></script>
-<script src="/work-red.js" defer></script>
+<script type="module">
+  import { enableHeaderCapsule } from '/header-capsule.js';
+  enableHeaderCapsule(document.querySelector('.site-header[data-home-header]'));
+</script>
+<script src="/red-home-scroll-header.js" defer></script>
 </body>
 </html>
