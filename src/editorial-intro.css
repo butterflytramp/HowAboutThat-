@@ -1,16 +1,25 @@
-/* Work and Services use the same editorial introduction. */
+/* Shared editorial layout for Work and Services. Keep both page introductions
+   and content edges in lockstep, independent of copy length or viewport height. */
 .editorial-page {
   --editorial-size:clamp(31px,3.25vw,53px);
+  --work-intro-top:76px;
   --work-intro-bottom:clamp(42px,5.5svh,70px);
+  --editorial-end-space:clamp(48px,7vw,110px);
   --work-intro-height:calc(var(--work-intro-top) + var(--editorial-size) * 2.16 + var(--work-intro-bottom));
-  --work-grid-width:max(320px,calc((100svh - var(--work-intro-height) - var(--work-caption-space)) * 2.4 + 2 * var(--work-column-gap)));
+  /* Preserve the Work grid's first-fold sizing, but never squeeze the
+     two-column intro into an unusably narrow width on short displays. */
+  --work-grid-width:max(680px,calc((100svh - var(--work-intro-height) - var(--work-caption-space)) * 2.4 + 2 * var(--work-column-gap)));
 }
 .editorial-page .work-intro {
   padding:var(--work-intro-top) var(--work-gutter) var(--work-intro-bottom);
+  margin:0;
+  background:#fff;
+  color:#080808;
 }
 .editorial-page .intro-composition {
   max-inline-size:var(--work-grid-width);
   margin-inline:auto;
+  container-type:inline-size;
   display:grid;
   grid-template-columns:minmax(0,.9fr) minmax(0,1fr);
   align-items:start;
@@ -24,13 +33,32 @@
   margin:0;
 }
 .editorial-page .editorial-subline {
-  font:500 var(--editorial-size)/1.08 Geist,Arial,sans-serif;
-  max-inline-size:20ch;
+  font:500 min(var(--editorial-size),4.6cqi)/1.08 Geist,Arial,sans-serif;
+  inline-size:100%;
   justify-self:end;
   text-align:right;
   letter-spacing:-.052em;
-  text-wrap:balance;
   margin:0;
+}
+.editorial-page .editorial-subline span {
+  display:block;
+}
+.editorial-page :is(.work-gallery,.services-content) {
+  padding-inline:var(--work-gutter);
+  padding-block:0;
+  margin-block:0;
+}
+.editorial-page :is(.work-grid,.services-shell,.work-gallery-end,.work-sector-links) {
+  max-inline-size:var(--work-grid-width);
+  margin-inline:auto;
+}
+.editorial-page .work-sector-links {
+  inline-size:min(calc(100% - 2 * var(--work-gutter)),var(--work-grid-width));
+  padding-inline:0;
+  margin-block-end:var(--editorial-end-space);
+}
+.editorial-page .services-main {
+  padding-bottom:var(--editorial-end-space);
 }
 @media(max-width:650px) {
   .editorial-page {
@@ -46,5 +74,8 @@
   .editorial-page .intro-composition h1 {
     padding-top:0;
     font-size:18px;
+  }
+  .editorial-page .editorial-subline {
+    font-size:min(var(--editorial-size),9.7cqi);
   }
 }
