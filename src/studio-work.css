@@ -3,7 +3,7 @@
 .overprint-showcase .case{position:relative;padding:0 2.5vw 20vh;border-bottom:1px solid #ddd;isolation:isolate}
 .overprint-showcase .title-page{position:sticky;top:calc(var(--bar) + 3vh);height:76vh;min-height:550px;padding-top:4vh;display:flex;flex-direction:column;justify-content:space-between;z-index:0}
 .overprint-showcase .case-meta{font:10px Mono,monospace;display:flex;align-items:center;gap:18px}
-.overprint-showcase .case-meta span:first-child{color:#777}
+.overprint-showcase .case-meta span:first-child{color:#707070}
 .overprint-showcase .brand-name{font:400 13.7vw/1.22 Boldonse,sans-serif;letter-spacing:-.095em;position:absolute;top:10vh;left:-.5vw;margin:0;pointer-events:none}
 .overprint-showcase .brand-name span{display:block}
 .overprint-showcase .image-sequence{position:relative;z-index:2;padding-top:12vh;pointer-events:none}
