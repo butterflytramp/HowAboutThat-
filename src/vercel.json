@@ -18,6 +18,21 @@
       ]
     },
     {
+      "source": "/",
+      "missing": [
+        {
+          "type": "host",
+          "value": "howaboutthat\\.in"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
       "source": "/api/:path*",
       "headers": [
         {
@@ -32,6 +47,28 @@
         {
           "key": "X-Robots-Tag",
           "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/:path*",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    },
+    {
+      "source": "/assets/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, must-revalidate"
         }
       ]
     }
@@ -287,6 +324,11 @@
       "source": "/services.html",
       "destination": "/services",
       "permanent": true
+    },
+    {
+      "source": "/red-cases/icc.html",
+      "destination": "/case-studies/icc",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -457,6 +499,10 @@
     {
       "source": "/sandbox",
       "destination": "/sandbox/index.html"
+    },
+    {
+      "source": "/case-studies/icc",
+      "destination": "/red-cases/icc.html"
     }
   ]
 }

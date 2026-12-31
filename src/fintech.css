@@ -153,3 +153,9 @@
     min-height: 44px;
   }
 }
+
+/* Leave room for the compact header and the native player in landscape. */
+.reel video {
+  scroll-margin-top: 76px;
+  max-height: max(144px, calc(100svh - 92px));
+}

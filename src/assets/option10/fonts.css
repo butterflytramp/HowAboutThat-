@@ -3,19 +3,22 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url(boldonse.ttf) format('truetype');
+  src: url(boldonse.woff2) format('woff2'),
+       url(boldonse.ttf) format('truetype');
 }
 @font-face {
   font-family: 'Geist';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url(geist-regular.ttf) format('truetype');
+  src: url(geist-regular.woff2) format('woff2'),
+       url(geist-regular.ttf) format('truetype');
 }
 @font-face {
   font-family: 'Geist';
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url(geist-semibold.ttf) format('truetype');
+  src: url(geist-semibold.woff2) format('woff2'),
+       url(geist-semibold.ttf) format('truetype');
 }

@@ -100,10 +100,27 @@ function showStep(index) {
   steps[step].classList.add('hat-enter');
   const target = steps[step].querySelector('input, textarea, button, a, [tabindex]');
   target.focus({preventScroll: true});
-  if (front.getBoundingClientRect().top < 80) {
+  const bounds = front.getBoundingClientRect();
+  if (bounds.top < 80 || bounds.bottom > window.innerHeight) {
     front.scrollIntoView({block:'center'});
   }
 }
+
+// A mobile keyboard can shrink the visual viewport after focus has moved.
+window.visualViewport?.addEventListener('resize', () => {
+  const field = document.activeElement;
+  if (!form.contains(field) || !field.matches('input, textarea')) return;
+  const bounds = field.getBoundingClientRect();
+  const viewport = window.visualViewport;
+  const bottom = viewport.offsetTop + viewport.height;
+  const actions = form.querySelector('.hat-actions').getBoundingClientRect();
+  if (bounds.top < viewport.offsetTop || bounds.bottom > bottom) {
+    field.scrollIntoView({block: 'center', behavior: 'instant'});
+  } else if (actions.bottom > bottom && actions.bottom - bounds.top + 96 < viewport.height) {
+    // Bring Continue into view only if the field will stay below the header.
+    window.scrollBy({top: actions.bottom - bottom + 12, behavior: 'instant'});
+  }
+});
 
 async function sendBrief() {
   if (sending) return;

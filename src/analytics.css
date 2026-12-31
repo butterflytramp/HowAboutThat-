@@ -28,3 +28,40 @@
 }
 .hat-analytics-actions button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 .hat-analytics-actions button[data-choice="granted"] { background: #fff; color: #111; }
+
+@media (max-width: 850px) {
+  .hat-analytics-consent.consent-after-reel {
+    position: static;
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: none;
+    padding: 14px;
+    box-shadow: none;
+  }
+  .consent-after-reel .hat-analytics-actions button {
+    flex: 1 1 auto;
+    min-height: 44px;
+  }
+}
+
+/* Keep both consent choices reachable in short landscape and zoomed windows. */
+.hat-analytics-consent:not(.consent-after-reel) {
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+}
+
+/* Leave the fixed Work filter available before a consent choice. */
+.work-page:has(.work-filter-trigger) .hat-analytics-consent {
+  left: calc(max(var(--work-gutter), env(safe-area-inset-left)) + 70px);
+  right: 16px;
+}
+
+.brief-page .hat-analytics-consent.consent-after-brief {
+  position: static;
+  margin-top: 16px;
+  max-width: min(460px, 100%);
+  max-height: none;
+  box-shadow: none;
+}
+.hat-analytics-actions button { min-height: 44px; }

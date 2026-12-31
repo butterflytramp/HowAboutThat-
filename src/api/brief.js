@@ -15,7 +15,8 @@ module.exports = async function brief(req, res) {
       || !validText(data.email, 254) || !/^[^\s@<> ,;]+@[^\s@<> ,;]+\.[^\s@<> ,;]+$/.test(data.email)
       || !Array.isArray(data.services) || data.services.length > services.size
       || !data.services.every(value => services.has(value))
-      || !/^[0-9a-f-]{36}$/i.test(data.requestId || '')) return res.status(400).end();
+      || typeof data.requestId !== 'string'
+      || !/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(data.requestId)) return res.status(400).end();
 
   const { RESEND_API_KEY, BRIEF_FROM_EMAIL } = process.env;
   if (!RESEND_API_KEY || !BRIEF_FROM_EMAIL) return res.status(503).end();

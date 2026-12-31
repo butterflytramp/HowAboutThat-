@@ -6,11 +6,20 @@ window.addEventListener('scroll', resizeHeader, { passive: true });
 resizeHeader();
 
 const reel = document.querySelector('.reel video');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+if (!reducedMotion.matches) reel.play().catch(() => {});
+reducedMotion.addEventListener('change', () => {
+  if (reducedMotion.matches) reel.pause();
+});
 document.querySelector('#play').addEventListener('click', () => {
   reel.currentTime = 0;
   reel.muted = false;
-  reel.play().catch(() => reel.focus());
-  reel.focus();
+  reel.play().catch(() => {
+    // Leave native controls available if the browser declines playback.
+    reel.controls = true;
+  });
+  reel.focus({preventScroll: true});
+  reel.scrollIntoView({block: 'center', behavior: reducedMotion.matches ? 'instant' : 'smooth'});
 });
 
 // Keep the optional consent panel in the flow on this page only.

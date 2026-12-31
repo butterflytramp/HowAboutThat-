@@ -10,6 +10,13 @@
 .case-next-showcase .image-sequence{padding-top:8vh}
 .case-next-showcase .image-main.red-home-banner{width:65%;margin:0 0 0 35%}
 .case-next-showcase .image-main img,.case-next-showcase .red-case-cover-link{display:block;width:100%;height:100%;object-fit:cover}
+/* Keep the BlinkX SVG edge inside the clipped banner at fractional sizes. */
+.case-next-showcase .red-case-cover-link[href$="/case-studies/blinkx"] {
+  overflow: hidden;
+}
+.case-next-showcase .red-case-cover-link[href$="/case-studies/blinkx"] img {
+  transform: scale(1.01);
+}
 .case-next-showcase .next-rollover-cta{position:absolute;left:17.5%;top:var(--rollover-cta-y,61%);transform:translate(-50%,-50%);margin:0;z-index:4;color:#000;font-size:clamp(16px,1.45vw,27px);gap:clamp(12px,1.2vw,22px);white-space:nowrap}
 .case-next-showcase .next-rollover-cta .poster-case-icon{inline-size:clamp(130px,11vw,218px);background:#000;color:#fff;transition:transform .2s ease}
 .case-next-showcase .next-rollover-cta[data-white-paper] .poster-case-icon{border:1px solid #000}
@@ -32,3 +39,13 @@
  .case-next-showcase .next-rollover-cta:focus-visible{outline-color:white}
 }
 @media(prefers-reduced-motion:reduce){.case-next-showcase .title-page{position:relative;top:auto}.case-next-showcase .next-rollover-cta .poster-case-icon{transition:none}}
+
+/* Keep the mobile label legible over light and dark project photography. */
+@media (max-width: 650px) {
+  .case-next-showcase .next-rollover-cta > span:last-child {
+    background: #111;
+    color: #fff;
+    padding: 5px 8px;
+    text-shadow: none;
+  }
+}

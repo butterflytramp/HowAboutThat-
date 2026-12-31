@@ -126,16 +126,26 @@
 
   const stylesheet = document.createElement('link');
   stylesheet.rel = 'stylesheet';
-  stylesheet.href = '/analytics.css';
-  document.head.append(stylesheet);
+  stylesheet.href = '/analytics.css?v=brief-and-filters';
 
   const choices = document.createElement('aside');
   choices.className = 'hat-analytics-consent';
   choices.setAttribute('aria-label', 'Analytics preferences');
   choices.hidden = true;
   choices.innerHTML = `<p>We use optional analytics to understand how our website is used. <a href="/privacy">Privacy</a></p><div class="hat-analytics-actions"><button type="button" data-choice="denied">Essentials only</button><button type="button" data-choice="granted">Allow analytics</button></div>`;
-  document.body.append(choices);
-  const openChoices = () => { choices.hidden = false; choices.querySelector('button').focus({ preventScroll: true }); };
+  const reel = document.querySelector('.opening .reel');
+  const brief = document.querySelector('#hatscreenprint .hat-form');
+  if (brief) {
+    // Keep optional consent clear of the form controls and mobile keyboard.
+    choices.classList.add('consent-after-brief');
+    brief.after(choices);
+  } else if (reel) {
+    choices.classList.add('consent-after-reel');
+    reel.after(choices);
+  } else {
+    document.body.append(choices);
+  }
+  const openChoices = () => { choices.hidden = false; choices.querySelector('button').focus(); };
   choices.addEventListener('click', event => {
     const button = event.target.closest('button[data-choice]');
     if (!button) return;
@@ -152,7 +162,12 @@
     });
   }
   if (consent === 'granted') start();
-  else if (consent !== 'denied') choices.hidden = false;
+  else if (consent !== 'denied') {
+    // Do not paint the unstyled banner in the document flow before it is fixed.
+    const reveal = () => { choices.hidden = consent === 'granted' || consent === 'denied'; };
+    stylesheet.onload = stylesheet.onerror = reveal;
+  }
+  document.head.append(stylesheet);
   window.HATAnalytics = { track, openPreferences: openChoices };
 
   document.addEventListener('click', event => {

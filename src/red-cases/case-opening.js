@@ -96,3 +96,43 @@
   document.fonts.ready.then(measureSummary);
   measureSummary();
 })();
+
+// Keep large report plates out of the cover's download queue. Native lazy
+// loading can fetch the full gallery while the sticky introduction settles.
+(() => {
+  const plates = document.querySelectorAll('img[data-art-src]');
+  if (!plates.length) return;
+
+  function load(plate) {
+    if (!plate.hasAttribute('data-art-src')) return;
+    plate.src = plate.dataset.artSrc;
+    plate.removeAttribute('data-art-src');
+  }
+
+  if (!('IntersectionObserver' in window)) {
+    plates.forEach(load);
+    return;
+  }
+  function observePlates(margin) {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        load(entry.target);
+      }
+    }, {rootMargin: margin});
+    document.querySelectorAll('img[data-art-src]').forEach(plate => observer.observe(plate));
+    return observer;
+  }
+
+  // Start reading ahead only as the visitor moves through the introduction.
+  let observer = observePlates('0px');
+  window.addEventListener('scroll', () => {
+    observer.disconnect();
+    observer = observePlates('1000px 0px');
+  }, {once: true, passive: true});
+  window.addEventListener('beforeprint', () => {
+    observer.disconnect();
+    document.querySelectorAll('img[data-art-src]').forEach(load);
+  }, {once: true});
+})();

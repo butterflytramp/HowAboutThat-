@@ -128,3 +128,25 @@ html:has(.red-work-page) {
 
 .work-sector-links { display:flex; flex-wrap:wrap; align-items:center; gap:12px 26px; padding:18px var(--work-gutter); font:600 15px/1.35 Geist,Arial,sans-serif; border-top:1px solid currentColor; }
 .work-sector-links a {color:inherit; text-decoration:underline; text-underline-offset:.2em;}
+
+/* Mask the report title with the sky colour. */
+#project-icc .work-card-image {
+  position: relative;
+}
+#project-icc .work-card-image::after {
+  content: "";
+  position: absolute;
+  inset: 20% 48% 69% 0;
+  background: #0091fe;
+}
+
+#project-salwan .work-card-image {
+  display: grid;
+  place-items: center;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+}
+#project-salwan img {
+  width: 188%;
+  max-width: none;
+  height: auto;
+}
